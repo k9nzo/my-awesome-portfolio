@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ExternalLink, Github } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const projects = [
   {
@@ -25,6 +26,7 @@ const projects = [
     description: "Order everyday items and get them delivered by drone anywhere across Kigali in minutes.",
     tags: ["Next.js", "React", "Tailwind", "Maps API"],
     image: "https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=600&h=400&fit=crop",
+    link: "/drone-delivery",
   },
 ];
 
@@ -62,9 +64,15 @@ const ProjectsSection = () => {
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-card/70 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
-                  <button className="bg-primary text-primary-foreground p-2 rounded-full shadow-md">
-                    <ExternalLink className="w-4 h-4" />
-                  </button>
+                  {project.link ? (
+                    <Link to={project.link} className="bg-primary text-primary-foreground p-2 rounded-full shadow-md">
+                      <ExternalLink className="w-4 h-4" />
+                    </Link>
+                  ) : (
+                    <button className="bg-primary text-primary-foreground p-2 rounded-full shadow-md">
+                      <ExternalLink className="w-4 h-4" />
+                    </button>
+                  )}
                   <button className="bg-card text-card-foreground border border-border p-2 rounded-full shadow-md">
                     <Github className="w-4 h-4" />
                   </button>
