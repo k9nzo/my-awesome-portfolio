@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
-import { Mail, Github, Linkedin, Twitter } from "lucide-react";
+import { Mail, Github, Linkedin, Twitter, MessageCircle } from "lucide-react";
 
 const socials = [
   { icon: Github, href: "#", label: "GitHub" },
   { icon: Linkedin, href: "#", label: "LinkedIn" },
   { icon: Twitter, href: "#", label: "Twitter" },
   { icon: Mail, href: "mailto:hello@example.com", label: "Email" },
+  { icon: MessageCircle, href: "https://wa.me/250780000000", label: "WhatsApp" },
 ];
 
 const ContactSection = () => {
