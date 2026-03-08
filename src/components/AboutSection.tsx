@@ -1,0 +1,52 @@
+import { motion } from "framer-motion";
+import { User, Code, Palette } from "lucide-react";
+
+const highlights = [
+  { icon: Code, label: "Frontend Dev", desc: "React, TypeScript, Next.js" },
+  { icon: Palette, label: "UI Design", desc: "Figma, Tailwind, Motion" },
+  { icon: User, label: "Freelance", desc: "5+ years experience" },
+];
+
+const AboutSection = () => {
+  return (
+    <section id="about" className="py-24 px-6 md:px-16 lg:px-24">
+      <div className="max-w-5xl">
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="font-display text-3xl md:text-5xl font-bold mb-8"
+        >
+          About <span className="text-gradient">Me</span>
+        </motion.h2>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.1 }}
+          className="text-muted-foreground text-lg max-w-2xl leading-relaxed mb-12 font-body"
+        >
+          I build modern web applications with a focus on clean architecture, fluid animations, and pixel-perfect design. I love turning complex problems into simple, elegant interfaces.
+        </motion.p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {highlights.map((item, i) => (
+            <motion.div
+              key={item.label}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.15 * i }}
+              className="bg-card border border-border rounded-lg p-6"
+            >
+              <item.icon className="w-8 h-8 text-primary mb-4" />
+              <h3 className="font-display font-semibold text-lg mb-1">{item.label}</h3>
+              <p className="text-muted-foreground text-sm font-body">{item.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default AboutSection;
