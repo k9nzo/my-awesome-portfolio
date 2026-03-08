@@ -2,9 +2,9 @@ import { motion } from "framer-motion";
 import { User, Code, Palette } from "lucide-react";
 
 const highlights = [
-  { icon: Code, label: "Frontend Dev", desc: "React, TypeScript, Next.js" },
-  { icon: Palette, label: "UI Design", desc: "Figma, Tailwind, Motion" },
-  { icon: User, label: "Freelance", desc: "5+ years experience" },
+  { icon: Palette, label: "Web Design", desc: "UI/UX, Figma, Responsive Design" },
+  { icon: Code, label: "Frontend Dev", desc: "HTML, CSS, React, Tailwind" },
+  { icon: User, label: "Student", desc: "University student & designer" },
 ];
 
 const AboutSection = () => {
