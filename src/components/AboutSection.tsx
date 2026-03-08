@@ -26,7 +26,7 @@ const AboutSection = () => {
           transition={{ delay: 0.1 }}
           className="text-muted-foreground text-lg max-w-2xl leading-relaxed mb-12 font-body"
         >
-          I build modern web applications with a focus on clean architecture, fluid animations, and pixel-perfect design. I love turning complex problems into simple, elegant interfaces.
+          I'm a university student passionate about web design — I love creating clean, modern, and visually compelling websites. I focus on user experience, responsive layouts, and bringing ideas to life through thoughtful design.
         </motion.p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {highlights.map((item, i) => (

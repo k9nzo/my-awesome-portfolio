@@ -50,7 +50,7 @@ const ContactSection = () => {
       </div>
 
       <div className="max-w-5xl mt-24 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
-        <p className="text-muted-foreground text-sm font-body">© 2026 Alex Morgan. All rights reserved.</p>
+        <p className="text-muted-foreground text-sm font-body">© 2026 Kalisa Ngabo Clay. All rights reserved.</p>
         <p className="text-muted-foreground text-sm font-body">Built with React & Tailwind</p>
       </div>
     </section>
