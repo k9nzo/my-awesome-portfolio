@@ -91,7 +91,12 @@ const Navbar = () => {
                 <motion.a
                   key={l.label}
                   href={l.href}
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setOpen(false);
+                    const el = document.querySelector(l.href);
+                    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.05 * i }}
