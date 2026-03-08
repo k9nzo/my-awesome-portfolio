@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
@@ -5,9 +6,14 @@ import AboutSection from "@/components/AboutSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import ContactSection from "@/components/ContactSection";
 
+const Background3D = lazy(() => import("@/components/Background3D"));
+
 const Index = () => {
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
+      <Suspense fallback={null}>
+        <Background3D />
+      </Suspense>
       {/* Dot grid pattern */}
       <div
         className="fixed inset-0 pointer-events-none opacity-[0.03]"
