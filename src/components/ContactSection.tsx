@@ -6,6 +6,7 @@ const socials = [
   { icon: Linkedin, href: "#", label: "LinkedIn" },
   { icon: Twitter, href: "#", label: "Twitter" },
   { icon: Mail, href: "mailto:hello@example.com", label: "Email" },
+  { icon: MessageCircle, href: "https://wa.me/250780000000", label: "WhatsApp" },
 ];
 
 const ContactSection = () => {
