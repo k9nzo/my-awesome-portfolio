@@ -21,7 +21,7 @@ const itemVariants = {
 
 const ContactSection = () => {
   return (
-    <section id="contact" className="py-28 px-6 md:px-16 lg:px-24 relative">
+    <section id="contact" className="py-28 px-6 md:px-16 lg:px-24 relative scroll-mt-16">
       <div className="absolute bottom-20 right-20 w-72 h-72 bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="max-w-5xl relative z-10">

@@ -1,7 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
-import logoKC from "@/assets/logo-kc.png";
 
 const links = [
   { label: "About", href: "#about" },
@@ -36,13 +35,20 @@ const Navbar = () => {
           whileTap={{ scale: 0.95 }}
           className="flex items-center gap-2"
         >
-          <img src={logoKC} alt="K9 Logo" className="h-12 object-contain" />
+          <span className="font-display text-2xl font-bold tracking-tight text-foreground">
+            K<span className="text-primary">9</span>
+          </span>
         </motion.a>
         <div className="hidden md:flex items-center gap-1">
           {links.map((l, i) => (
             <motion.a
               key={l.label}
               href={l.href}
+              onClick={(e) => {
+                e.preventDefault();
+                const el = document.querySelector(l.href);
+                if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 * i + 0.3 }}
@@ -85,7 +91,12 @@ const Navbar = () => {
                 <motion.a
                   key={l.label}
                   href={l.href}
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setOpen(false);
+                    const el = document.querySelector(l.href);
+                    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.05 * i }}

@@ -30,7 +30,7 @@ const itemVariants = {
 
 const AboutSection = () => {
   return (
-    <section id="about" className="py-28 px-6 md:px-16 lg:px-24 relative">
+    <section id="about" className="py-28 px-6 md:px-16 lg:px-24 relative scroll-mt-16">
       {/* Decorative */}
       <div className="absolute top-10 right-20 w-64 h-64 bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
 
