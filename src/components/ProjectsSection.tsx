@@ -64,9 +64,15 @@ const ProjectsSection = () => {
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-card/70 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
-                  <button className="bg-primary text-primary-foreground p-2 rounded-full shadow-md">
-                    <ExternalLink className="w-4 h-4" />
-                  </button>
+                  {project.link ? (
+                    <Link to={project.link} className="bg-primary text-primary-foreground p-2 rounded-full shadow-md">
+                      <ExternalLink className="w-4 h-4" />
+                    </Link>
+                  ) : (
+                    <button className="bg-primary text-primary-foreground p-2 rounded-full shadow-md">
+                      <ExternalLink className="w-4 h-4" />
+                    </button>
+                  )}
                   <button className="bg-card text-card-foreground border border-border p-2 rounded-full shadow-md">
                     <Github className="w-4 h-4" />
                   </button>
