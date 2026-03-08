@@ -5,22 +5,25 @@ import { useRef } from "react";
 
 const projects = [
   {
-    title: "E-Commerce Platform",
-    description: "A full-stack shopping experience with real-time inventory and Stripe payments.",
-    tags: ["React", "Node.js", "Stripe"],
+    title: "TradeHub Marketplace",
+    description: "A peer-to-peer platform where anyone can list items for sale and buyers can purchase directly — like a local online flea market.",
+    tags: ["React", "Node.js", "Stripe", "Real-time Chat"],
     image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
+    link: "/marketplace",
   },
   {
-    title: "Analytics Dashboard",
-    description: "Interactive data visualization dashboard for SaaS metrics and KPIs.",
-    tags: ["TypeScript", "D3.js", "Tailwind"],
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
+    title: "Kigali Bus Tracker",
+    description: "Track public transport buses in real-time on a live map so you always know when your bus will arrive at your stop.",
+    tags: ["React", "Maps API", "WebSockets", "GPS"],
+    image: "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=600&h=400&fit=crop",
+    link: "/bus-tracker",
   },
   {
-    title: "Social Media App",
-    description: "Real-time messaging and content sharing platform with modern UI.",
-    tags: ["Next.js", "Supabase", "Framer"],
-    image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&h=400&fit=crop",
+    title: "EduConnect Portal",
+    description: "A school management system where parents access their child's marks, discipline records, and messages from school — all in one place.",
+    tags: ["React", "TypeScript", "Dashboard", "Auth"],
+    image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&h=400&fit=crop",
+    link: "/school-portal",
   },
   {
     title: "Kigali Drone Delivery",
