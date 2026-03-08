@@ -28,7 +28,7 @@ const HeroSection = () => {
           transition={{ duration: 0.7, delay: 0.15 }}
           className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.95] mb-6"
         >
-          Alex <span className="text-gradient">Morgan</span>
+          Kalisa Ngabo <span className="text-gradient">Clay</span>
         </motion.h1>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
