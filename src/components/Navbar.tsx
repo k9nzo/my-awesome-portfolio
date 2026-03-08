@@ -35,7 +35,9 @@ const Navbar = () => {
           whileTap={{ scale: 0.95 }}
           className="flex items-center gap-2"
         >
-          <img src={logoKC} alt="K9 Logo" className="h-12 object-contain" />
+          <span className="font-display text-2xl font-bold tracking-tight text-foreground">
+            K<span className="text-primary">9</span>
+          </span>
         </motion.a>
         <div className="hidden md:flex items-center gap-1">
           {links.map((l, i) => (
