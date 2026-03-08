@@ -51,12 +51,12 @@
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 220 20% 10%;
-    --sidebar-primary: 12 80% 55%;
+    --sidebar-primary: 200 80% 55%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 15% 94%;
-    --sidebar-accent-foreground: 220 20% 10%;
-    --sidebar-border: 220 15% 90%;
-    --sidebar-ring: 12 80% 55%;
+    --sidebar-accent: 200 20% 94%;
+    --sidebar-accent-foreground: 200 20% 10%;
+    --sidebar-border: 200 15% 90%;
+    --sidebar-ring: 200 80% 55%;
   }
 }
 
