@@ -36,7 +36,7 @@ const HeroSection = () => {
           transition={{ duration: 0.6, delay: 0.35 }}
           className="text-muted-foreground text-lg md:text-xl max-w-xl leading-relaxed font-body"
         >
-          A university student & web designer crafting beautiful, user-centered digital experiences with modern tools and creative vision.
+          A university student & web designer building modern, responsive websites with React, Next.js, and cutting-edge frontend technologies.
         </motion.p>
         <motion.div
           initial={{ opacity: 0 }}

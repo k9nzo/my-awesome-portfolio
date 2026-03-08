@@ -3,7 +3,7 @@ import { User, Code, Palette } from "lucide-react";
 
 const highlights = [
   { icon: Palette, label: "Web Design", desc: "UI/UX, Figma, Responsive Design" },
-  { icon: Code, label: "Frontend Dev", desc: "HTML, CSS, React, Tailwind" },
+  { icon: Code, label: "Frontend Dev", desc: "React, Next.js, TypeScript, Tailwind" },
   { icon: User, label: "Student", desc: "University student & designer" },
 ];
 
@@ -26,7 +26,7 @@ const AboutSection = () => {
           transition={{ delay: 0.1 }}
           className="text-muted-foreground text-lg max-w-2xl leading-relaxed mb-12 font-body"
         >
-          I'm a university student passionate about web design — I love creating clean, modern, and visually compelling websites. I focus on user experience, responsive layouts, and bringing ideas to life through thoughtful design.
+          I'm a university student passionate about web design and development. I work with React, Next.js, TypeScript, Tailwind CSS, and Figma to create clean, modern, and user-focused websites that stand out.
         </motion.p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {highlights.map((item, i) => (
