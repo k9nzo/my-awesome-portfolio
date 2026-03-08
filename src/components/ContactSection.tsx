@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Mail, Github, Linkedin, Twitter, MessageCircle, ArrowUpRight } from "lucide-react";
 
-const socials = [
+const socials: { icon: typeof Github; href: string; label: string; subtitle?: string }[] = [
   { icon: Github, href: "https://github.com/k9nzo", label: "GitHub" },
   { icon: Linkedin, href: "#", label: "LinkedIn" },
   { icon: Twitter, href: "#", label: "Twitter" },
@@ -69,7 +69,7 @@ const ContactSection = () => {
               <s.icon className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
               <div className="flex flex-col">
                 <span className="text-sm font-body text-muted-foreground group-hover:text-foreground transition-colors">{s.label}</span>
-                {"subtitle" in s && s.subtitle && (
+                {s.subtitle && (
                   <span className="text-xs font-body text-muted-foreground/70">{s.subtitle}</span>
                 )}
               </div>
