@@ -6,7 +6,7 @@ const socials = [
   { icon: Linkedin, href: "#", label: "LinkedIn" },
   { icon: Twitter, href: "#", label: "Twitter" },
   { icon: Mail, href: "mailto:kalisa.n.clay250@gmail.com", label: "kalisa.n.clay250@gmail.com" },
-  { icon: MessageCircle, href: "https://wa.me/250789809000", label: "0789809000" },
+  { icon: MessageCircle, href: "https://wa.me/250789809000", label: "WhatsApp", subtitle: "0789809000" },
 ];
 
 const containerVariants = {
