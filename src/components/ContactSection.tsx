@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Mail, Github, Linkedin, Twitter, MessageCircle } from "lucide-react";
+import { Mail, Github, Linkedin, Twitter, MessageCircle, ArrowUpRight } from "lucide-react";
 
 const socials = [
   { icon: Github, href: "#", label: "GitHub" },
@@ -9,50 +9,88 @@ const socials = [
   { icon: MessageCircle, href: "https://wa.me/250780000000", label: "WhatsApp" },
 ];
 
+const containerVariants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.08 } },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20, scale: 0.9 },
+  visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } },
+};
+
 const ContactSection = () => {
   return (
-    <section id="contact" className="py-24 px-6 md:px-16 lg:px-24">
-      <div className="max-w-5xl">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+    <section id="contact" className="py-28 px-6 md:px-16 lg:px-24 relative">
+      <div className="absolute bottom-20 right-20 w-72 h-72 bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
+
+      <div className="max-w-5xl relative z-10">
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          className="font-display text-3xl md:text-5xl font-bold mb-4"
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
-          Let's <span className="text-gradient">Connect</span>
-        </motion.h2>
+          <span className="text-primary font-display text-sm font-medium tracking-widest uppercase mb-3 block">Get in Touch</span>
+          <h2 className="font-display text-3xl md:text-5xl font-bold mb-4">
+            Let's <span className="text-gradient">Connect</span>
+          </h2>
+        </motion.div>
+
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
+          transition={{ delay: 0.1, duration: 0.5 }}
           className="text-muted-foreground text-lg max-w-xl mb-10 font-body"
         >
           Have a project in mind or just want to chat? I'd love to hear from you.
         </motion.p>
+
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
           viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="flex gap-4"
+          className="flex flex-wrap gap-4"
         >
           {socials.map((s) => (
-            <a
+            <motion.a
               key={s.label}
               href={s.href}
+              target={s.href.startsWith("http") ? "_blank" : undefined}
+              rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
               aria-label={s.label}
-              className="bg-card border border-border p-3 rounded-lg hover:border-primary/40 hover:text-primary transition-colors"
+              variants={itemVariants}
+              whileHover={{ y: -4, scale: 1.05, borderColor: "hsl(12 80% 55% / 0.4)" }}
+              whileTap={{ scale: 0.95 }}
+              className="bg-card border border-border p-4 rounded-xl hover:shadow-lg hover:shadow-primary/10 transition-shadow flex items-center gap-3 group"
             >
-              <s.icon className="w-5 h-5" />
-            </a>
+              <s.icon className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+              <span className="text-sm font-body text-muted-foreground group-hover:text-foreground transition-colors">{s.label}</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground/50 opacity-0 group-hover:opacity-100 transition-opacity" />
+            </motion.a>
           ))}
         </motion.div>
       </div>
 
       <div className="max-w-5xl mt-24 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
-        <p className="text-muted-foreground text-sm font-body">© 2026 Kalisa Ngabo Clay. All rights reserved.</p>
-        <p className="text-muted-foreground text-sm font-body">Built with React, Next.js & Tailwind</p>
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="text-muted-foreground text-sm font-body"
+        >
+          © 2026 Kalisa Ngabo Clay. All rights reserved.
+        </motion.p>
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="text-muted-foreground text-sm font-body"
+        >
+          Built with React & Tailwind
+        </motion.p>
       </div>
     </section>
   );
