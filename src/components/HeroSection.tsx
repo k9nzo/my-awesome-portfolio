@@ -88,26 +88,32 @@ const HeroSection = () => {
         </motion.div>
 
         <div className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.95] mb-6" style={{ perspective: "1000px" }}>
-          <div className="overflow-hidden">
-            {name.split("").map((char, i) => (
-              <motion.span
-                key={i}
-                custom={i}
-                variants={letterVariants}
-                initial="hidden"
-                animate="visible"
-                className="inline-block"
-                style={{ whiteSpace: char === " " ? "pre" : undefined }}
-              >
-                {char}
-              </motion.span>
+          <div className="overflow-hidden flex flex-wrap gap-x-[0.3em]">
+            {[firstName, middleName].map((word, wi) => (
+              <span key={wi} className="inline-flex">
+                {word.split("").map((char, i) => {
+                  const globalIndex = wi === 0 ? i : firstName.length + 1 + i;
+                  return (
+                    <motion.span
+                      key={globalIndex}
+                      custom={globalIndex}
+                      variants={letterVariants}
+                      initial="hidden"
+                      animate="visible"
+                      className="inline-block"
+                    >
+                      {char}
+                    </motion.span>
+                  );
+                })}
+              </span>
             ))}
           </div>
           <div className="overflow-hidden">
             {lastName.split("").map((char, i) => (
               <motion.span
                 key={i}
-                custom={i + name.length}
+                custom={i + firstName.length + middleName.length + 2}
                 variants={letterVariants}
                 initial="hidden"
                 animate="visible"
