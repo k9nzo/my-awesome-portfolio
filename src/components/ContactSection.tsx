@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Mail, Github, Linkedin, Twitter } from "lucide-react";
+import { Mail, Github, Linkedin, Twitter, MessageCircle } from "lucide-react";
 
 const socials = [
   { icon: Github, href: "#", label: "GitHub" },
