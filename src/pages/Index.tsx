@@ -11,6 +11,9 @@ const Background3D = lazy(() => import("@/components/Background3D"));
 const Index = () => {
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
+      <Suspense fallback={null}>
+        <Background3D />
+      </Suspense>
       {/* Dot grid pattern */}
       <div
         className="fixed inset-0 pointer-events-none opacity-[0.03]"
