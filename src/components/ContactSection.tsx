@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Mail, Github, Linkedin, Twitter, MessageCircle, ArrowUpRight } from "lucide-react";
 
-const socials = [
+const socials: { icon: typeof Github; href: string; label: string; subtitle?: string }[] = [
   { icon: Github, href: "https://github.com/k9nzo", label: "GitHub" },
   { icon: Linkedin, href: "#", label: "LinkedIn" },
   { icon: Twitter, href: "#", label: "Twitter" },
