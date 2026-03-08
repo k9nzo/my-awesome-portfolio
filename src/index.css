@@ -55,6 +55,11 @@
     @apply border-border;
   }
 
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body);
