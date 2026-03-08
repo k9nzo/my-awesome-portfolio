@@ -124,7 +124,7 @@ const ProjectCard = ({ project, i }: { project: typeof projects[0]; i: number })
 
 const ProjectsSection = () => {
   return (
-    <section id="projects" className="py-28 px-6 md:px-16 lg:px-24 relative">
+    <section id="projects" className="py-28 px-6 md:px-16 lg:px-24 relative scroll-mt-16">
       <div className="absolute top-0 right-0 w-80 h-80 bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-20 left-10 w-40 h-40 border border-border/30 rounded-full pointer-events-none" />
 
