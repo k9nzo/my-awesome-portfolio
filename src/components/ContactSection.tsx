@@ -67,7 +67,12 @@ const ContactSection = () => {
               className="bg-card border border-border p-4 rounded-xl hover:shadow-lg hover:shadow-primary/10 transition-shadow flex items-center gap-3 group"
             >
               <s.icon className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-              <span className="text-sm font-body text-muted-foreground group-hover:text-foreground transition-colors">{s.label}</span>
+              <div className="flex flex-col">
+                <span className="text-sm font-body text-muted-foreground group-hover:text-foreground transition-colors">{s.label}</span>
+                {"subtitle" in s && s.subtitle && (
+                  <span className="text-xs font-body text-muted-foreground/70">{s.subtitle}</span>
+                )}
+              </div>
               <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground/50 opacity-0 group-hover:opacity-100 transition-opacity" />
             </motion.a>
           ))}
