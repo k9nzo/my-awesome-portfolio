@@ -2,6 +2,8 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, Sparkles } from "lucide-react";
 import { useRef } from "react";
 
+const easeOut = [0.22, 1, 0.36, 1] as const;
+
 const letterVariants = {
   hidden: { opacity: 0, y: 80, rotateX: -90 },
   visible: (i: number) => ({
@@ -11,7 +13,7 @@ const letterVariants = {
     transition: {
       delay: 0.3 + i * 0.04,
       duration: 0.6,
-      ease: [0.22, 1, 0.36, 1],
+      ease: easeOut as unknown as [number, number, number, number],
     },
   }),
 };
