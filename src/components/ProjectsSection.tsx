@@ -26,6 +26,7 @@ const projects = [
     description: "Order everyday items and get them delivered by drone anywhere across Kigali in minutes.",
     tags: ["Next.js", "React", "Tailwind", "Maps API"],
     image: "https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=600&h=400&fit=crop",
+    link: "/drone-delivery",
   },
 ];
 
