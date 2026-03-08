@@ -3,7 +3,7 @@ import { User, Code, Palette } from "lucide-react";
 
 const highlights = [
   { icon: Palette, label: "Web Design", desc: "UI/UX, Figma, Responsive Design" },
-  { icon: Code, label: "Frontend Dev", desc: "HTML, CSS, React, Tailwind" },
+  { icon: Code, label: "Frontend Dev", desc: "React, Next.js, TypeScript, Tailwind" },
   { icon: User, label: "Student", desc: "University student & designer" },
 ];
 
