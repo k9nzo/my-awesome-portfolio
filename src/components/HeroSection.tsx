@@ -28,7 +28,8 @@ const HeroSection = () => {
   const y2 = useTransform(scrollYProgress, [0, 1], [0, -80]);
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
 
-  const name = "Kalisa Ngabo";
+  const firstName = "Kalisa";
+  const middleName = "Ngabo";
   const lastName = "Clay";
 
   return (
