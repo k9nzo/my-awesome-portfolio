@@ -30,8 +30,12 @@ const projects = [
 
 const ProjectsSection = () => {
   return (
-    <section id="projects" className="py-24 px-6 md:px-16 lg:px-24">
-      <div className="max-w-5xl">
+    <section id="projects" className="py-24 px-6 md:px-16 lg:px-24 relative">
+      {/* Decorative visuals */}
+      <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-20 left-10 w-40 h-40 border border-border/40 rounded-full" />
+
+      <div className="max-w-5xl relative z-10">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -48,7 +52,7 @@ const ProjectsSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 * i }}
-              className="group bg-card border border-border rounded-lg overflow-hidden hover:border-primary/40 transition-colors"
+              className="group bg-card border border-border rounded-lg overflow-hidden hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300"
             >
               <div className="relative overflow-hidden h-48">
                 <img
@@ -57,11 +61,11 @@ const ProjectsSection = () => {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
-                  <button className="bg-primary text-primary-foreground p-2 rounded-full">
+                <div className="absolute inset-0 bg-card/70 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                  <button className="bg-primary text-primary-foreground p-2 rounded-full shadow-md">
                     <ExternalLink className="w-4 h-4" />
                   </button>
-                  <button className="bg-secondary text-secondary-foreground p-2 rounded-full">
+                  <button className="bg-card text-card-foreground border border-border p-2 rounded-full shadow-md">
                     <Github className="w-4 h-4" />
                   </button>
                 </div>
