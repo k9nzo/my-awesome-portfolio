@@ -28,7 +28,7 @@ const HeroSection = () => {
           transition={{ duration: 0.7, delay: 0.15 }}
           className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.95] mb-6"
         >
-          Alex <span className="text-gradient">Morgan</span>
+          Kalisa Ngabo <span className="text-gradient">Clay</span>
         </motion.h1>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -36,7 +36,7 @@ const HeroSection = () => {
           transition={{ duration: 0.6, delay: 0.35 }}
           className="text-muted-foreground text-lg md:text-xl max-w-xl leading-relaxed font-body"
         >
-          A creative developer crafting digital experiences that merge design precision with technical depth.
+          A university student & web designer crafting beautiful, user-centered digital experiences with modern tools and creative vision.
         </motion.p>
         <motion.div
           initial={{ opacity: 0 }}
