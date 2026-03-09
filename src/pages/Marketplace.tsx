@@ -358,6 +358,27 @@ const Marketplace = () => {
             </div>
           </div>
         </section>
+        {/* Footer */}
+        <footer className="border-t border-border bg-card/50 backdrop-blur-sm">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-16 lg:px-24 py-8 sm:py-12">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="flex items-center gap-2">
+                <span className="font-display text-lg font-bold text-foreground">Trade<span className="text-primary">Hub</span></span>
+              </div>
+              <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-6 text-xs sm:text-sm text-muted-foreground">
+                <span>© {new Date().getFullYear()} TradeHub. All rights reserved.</span>
+                <span className="hidden sm:inline">•</span>
+                <span className="flex items-center gap-1">
+                  <Shield className="w-3.5 h-3.5 text-primary" />
+                  Patent Pending — Unauthorized reproduction or duplication of this platform is strictly prohibited.
+                </span>
+              </div>
+            </div>
+            <p className="text-center text-[10px] sm:text-xs text-muted-foreground/60 mt-4">
+              This website, its design, features, and underlying technology are proprietary. Any unauthorized copying, redistribution, or reproduction in whole or in part is a violation of applicable intellectual property laws.
+            </p>
+          </div>
+        </footer>
       </main>
 
       {/* Item Detail Modal */}
@@ -431,11 +452,11 @@ const Marketplace = () => {
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                       onClick={() => handleChatWithSeller(selectedListing)}
-                      className="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-white text-xs font-medium"
-                      style={{ backgroundColor: '#1e90ff' }}
+                      className="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-primary-foreground text-xs font-medium bg-primary hover:bg-primary/90 transition-colors"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
-                      Chat
+                      <span className="hidden sm:inline">Chat with Owner</span>
+                      <span className="sm:hidden">Chat Owner</span>
                     </motion.button>
                   </div>
 
