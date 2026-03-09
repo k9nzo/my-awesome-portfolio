@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
+import { AuthProvider } from "./hooks/useAuth";
 
 // Lazy-load sub-pages to reduce initial bundle size
 const DroneDelivery = lazy(() => import("./pages/DroneDelivery"));
