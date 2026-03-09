@@ -416,14 +416,14 @@ const Marketplace = () => {
                 </div>
 
                 {/* Content */}
-                <div className="p-6 md:p-8">
+                <div className="p-4 sm:p-6 md:p-8">
                   {/* Title & Price + Chat button row */}
-                  <div className="flex items-center gap-3 mb-5">
-                    <div className="flex-1">
-                      <h2 className="font-display text-2xl md:text-3xl font-bold leading-tight">
+                  <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-5">
+                    <div className="flex-1 min-w-0">
+                      <h2 className="font-display text-xl sm:text-2xl md:text-3xl font-bold leading-tight truncate">
                         {selectedListing.title}
                       </h2>
-                      <p className="text-primary font-bold text-2xl mt-1">
+                      <p className="text-primary font-bold text-lg sm:text-2xl mt-1">
                         {formatPrice(selectedListing.price)}
                       </p>
                     </div>
