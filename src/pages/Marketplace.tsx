@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
   ArrowLeft, Search, ShoppingCart, Tag, Star, MessageSquare,
-  Shield, TrendingUp, Plus, Heart, LogIn, LogOut, User,
+  Shield, TrendingUp, Plus, Heart, LogIn,
   Loader2, Package
 } from "lucide-react";
 import { useState, useEffect, useCallback } from "react";
@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import AuthModal from "@/components/tradehub/AuthModal";
 import SellItemModal from "@/components/tradehub/SellItemModal";
+import ProfileMenu from "@/components/tradehub/ProfileMenu";
 import { useToast } from "@/hooks/use-toast";
 
 const fadeUp = {
