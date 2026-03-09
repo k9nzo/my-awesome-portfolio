@@ -380,11 +380,11 @@ const Marketplace = () => {
               className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none"
             >
               <div
-                className="pointer-events-auto bg-card border border-border rounded-3xl overflow-hidden w-full max-w-2xl shadow-2xl shadow-black/50 max-h-[90vh] overflow-y-auto"
+                className="pointer-events-auto bg-card border border-border rounded-2xl sm:rounded-3xl overflow-hidden w-full max-w-2xl shadow-2xl shadow-black/50 max-h-[90vh] overflow-y-auto mx-2 sm:mx-4"
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Image */}
-                <div className="relative h-72 md:h-96 bg-muted flex-shrink-0">
+                <div className="relative h-48 sm:h-72 md:h-96 bg-muted flex-shrink-0">
                   {selectedListing.image_url ? (
                     <img
                       src={selectedListing.image_url}
