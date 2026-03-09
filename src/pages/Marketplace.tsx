@@ -44,7 +44,7 @@ interface Listing {
 }
 
 const Marketplace = () => {
-  const { user, signOut } = useAuth();
+  const { user } = useAuth();
   const { toast } = useToast();
 
   const [activeCategory, setActiveCategory] = useState("All");
