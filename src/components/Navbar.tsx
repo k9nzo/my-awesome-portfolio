@@ -107,6 +107,9 @@ const Navbar = () => {
                   {l.label}
                 </motion.a>
               ))}
+              <div className="pt-2 px-3">
+                <DarkModeToggle />
+              </div>
             </div>
           </motion.div>
         )}

@@ -456,8 +456,7 @@ const Marketplace = () => {
                       className="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-primary-foreground text-xs font-medium bg-primary hover:bg-primary/90 transition-colors"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
-                      <span className="hidden sm:inline">Chat with Owner</span>
-                      <span className="sm:hidden">Chat Owner</span>
+                      Chat with Owner
                     </motion.button>
                   </div>
 
