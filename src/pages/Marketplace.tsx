@@ -340,12 +340,12 @@ const Marketplace = () => {
         </section>
 
         {/* Features */}
-        <section className="px-6 md:px-16 lg:px-24 py-20">
+        <section className="px-4 sm:px-6 md:px-16 lg:px-24 py-12 sm:py-20">
           <div className="max-w-5xl mx-auto">
-            <motion.h3 initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="font-display text-2xl md:text-4xl font-bold text-center mb-14">
+            <motion.h3 initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="font-display text-xl sm:text-2xl md:text-4xl font-bold text-center mb-8 sm:mb-14">
               Why <span className="text-gradient">TradeHub</span>?
             </motion.h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
               {features.map((f, i) => (
                 <motion.div key={f.title} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="bg-card border border-border rounded-2xl p-6 text-center hover:border-primary/30 transition-all">
                   <div className="bg-primary/10 w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4">
