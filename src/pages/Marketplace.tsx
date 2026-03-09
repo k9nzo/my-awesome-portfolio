@@ -11,6 +11,7 @@ import { useAuth } from "@/hooks/useAuth";
 import AuthModal from "@/components/tradehub/AuthModal";
 import SellItemModal from "@/components/tradehub/SellItemModal";
 import ProfileMenu from "@/components/tradehub/ProfileMenu";
+import ChatModal from "@/components/tradehub/ChatModal";
 import { useToast } from "@/hooks/use-toast";
 
 const fadeUp = {
@@ -56,6 +57,51 @@ const Marketplace = () => {
   const [authOpen, setAuthOpen] = useState(false);
   const [sellOpen, setSellOpen] = useState(false);
   const [selectedListing, setSelectedListing] = useState<Listing | null>(null);
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatConversationId, setChatConversationId] = useState<string | null>(null);
+  const [chatSellerName, setChatSellerName] = useState("");
+  const [chatListingTitle, setChatListingTitle] = useState("");
+
+  const handleChatWithSeller = async (listing: Listing) => {
+    if (!user) {
+      setAuthOpen(true);
+      return;
+    }
+    if (user.id === listing.user_id) {
+      toast({ title: "You can't chat with yourself", variant: "destructive" });
+      return;
+    }
+
+    // Check for existing conversation
+    const { data: existing } = await supabase
+      .from("conversations")
+      .select("id")
+      .eq("listing_id", listing.id)
+      .eq("buyer_id", user.id)
+      .eq("seller_id", listing.user_id)
+      .maybeSingle();
+
+    let convId = existing?.id;
+
+    if (!convId) {
+      const { data: newConv, error } = await supabase
+        .from("conversations")
+        .insert({ listing_id: listing.id, buyer_id: user.id, seller_id: listing.user_id })
+        .select("id")
+        .single();
+
+      if (error) {
+        toast({ title: "Could not start conversation", variant: "destructive" });
+        return;
+      }
+      convId = newConv.id;
+    }
+
+    setChatConversationId(convId);
+    setChatSellerName(listing.profiles?.display_name ?? "Seller");
+    setChatListingTitle(listing.title);
+    setChatOpen(true);
+  };
 
   const fetchListings = useCallback(async () => {
     setLoadingListings(true);
@@ -367,19 +413,9 @@ const Marketplace = () => {
 
                 {/* Content */}
                 <div className="p-6 md:p-8">
-                  {/* Chat button + Title & Price row */}
+                  {/* Title & Price + Chat button row */}
                   <div className="flex items-center gap-3 mb-5">
-                    <motion.button
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.9 }}
-                      onClick={() => console.log('Chat clicked', selectedListing.id)}
-                      className="flex-shrink-0 w-7 h-7 rounded-md flex items-center justify-center text-white"
-                      style={{ backgroundColor: '#1e90ff' }}
-                      title="Chat with seller"
-                    >
-                      <MessageSquare className="w-3 h-3" />
-                    </motion.button>
-                    <div>
+                    <div className="flex-1">
                       <h2 className="font-display text-2xl md:text-3xl font-bold leading-tight">
                         {selectedListing.title}
                       </h2>
@@ -387,6 +423,16 @@ const Marketplace = () => {
                         {formatPrice(selectedListing.price)}
                       </p>
                     </div>
+                    <motion.button
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => handleChatWithSeller(selectedListing)}
+                      className="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-white text-xs font-medium"
+                      style={{ backgroundColor: '#1e90ff' }}
+                    >
+                      <MessageSquare className="w-3.5 h-3.5" />
+                      Chat
+                    </motion.button>
                   </div>
 
                   {selectedListing.description && (
@@ -421,6 +467,15 @@ const Marketplace = () => {
         onClose={() => setSellOpen(false)}
         onSuccess={fetchListings}
       />
+      {chatConversationId && (
+        <ChatModal
+          open={chatOpen}
+          onClose={() => { setChatOpen(false); setChatConversationId(null); }}
+          conversationId={chatConversationId}
+          otherUserName={chatSellerName}
+          listingTitle={chatListingTitle}
+        />
+      )}
     </div>
   );
 };
