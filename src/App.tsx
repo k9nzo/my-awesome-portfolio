@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
+import { AuthProvider } from "./hooks/useAuth";
 
 // Lazy-load sub-pages to reduce initial bundle size
 const DroneDelivery = lazy(() => import("./pages/DroneDelivery"));
@@ -30,16 +31,18 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <Suspense fallback={<PageLoader />}>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/drone-delivery" element={<DroneDelivery />} />
-            <Route path="/marketplace" element={<Marketplace />} />
-            <Route path="/bus-tracker" element={<BusTracker />} />
-            <Route path="/school-portal" element={<SchoolPortal />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
+        <AuthProvider>
+          <Suspense fallback={<PageLoader />}>
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/drone-delivery" element={<DroneDelivery />} />
+              <Route path="/marketplace" element={<Marketplace />} />
+              <Route path="/bus-tracker" element={<BusTracker />} />
+              <Route path="/school-portal" element={<SchoolPortal />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
