@@ -367,9 +367,22 @@ const Marketplace = () => {
 
                 {/* Content */}
                 <div className="p-6 md:p-8">
-                  <h2 className="font-display text-2xl md:text-3xl font-bold mb-2 leading-tight">
-                    {selectedListing.title}
-                  </h2>
+                  {/* Title row with chat button */}
+                  <div className="flex items-center gap-3 mb-2">
+                    <motion.button
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => console.log('Chat clicked', selectedListing.id)}
+                      className="flex-shrink-0 px-3 py-2 rounded-lg font-medium text-sm flex items-center gap-2 text-white"
+                      style={{ backgroundColor: '#1e90ff' }}
+                    >
+                      <MessageSquare className="w-4 h-4" />
+                      Chat
+                    </motion.button>
+                    <h2 className="font-display text-2xl md:text-3xl font-bold leading-tight">
+                      {selectedListing.title}
+                    </h2>
+                  </div>
                   <p className="text-primary font-bold text-3xl mb-5">
                     {formatPrice(selectedListing.price)}
                   </p>
@@ -392,18 +405,6 @@ const Marketplace = () => {
                       </p>
                     </div>
                   </div>
-
-                  {/* CTA */}
-                  <motion.button
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.97 }}
-                    onClick={() => console.log('Chat clicked', selectedListing.id)}
-                    className="w-full py-5 rounded-2xl font-bold text-xl flex items-center justify-center gap-3 shadow-xl text-white"
-                    style={{ backgroundColor: '#1e90ff', boxShadow: '0 8px 32px rgba(30,144,255,0.4)' }}
-                  >
-                    <MessageSquare className="w-7 h-7" />
-                    Click here to chat with the owner
-                  </motion.button>
                 </div>
               </div>
             </motion.div>
