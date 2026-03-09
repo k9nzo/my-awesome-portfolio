@@ -394,21 +394,16 @@ const Marketplace = () => {
                   </div>
 
                   {/* CTA */}
-                  {isOwnSelected ? (
-                    <div className="w-full py-4 rounded-2xl bg-muted text-center text-muted-foreground font-medium border border-border/50">
-                      This is your listing
-                    </div>
-                  ) : (
-                    <motion.button
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.97 }}
-                      onClick={() => console.log('Chat clicked', selectedListing.id)}
-                      className="w-full py-5 rounded-2xl bg-primary text-primary-foreground font-bold text-xl flex items-center justify-center gap-3 shadow-xl shadow-primary/30"
-                    >
-                      <MessageSquare className="w-7 h-7" />
-                      Click here to chat with the owner
-                    </motion.button>
-                  )}
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.97 }}
+                    onClick={() => console.log('Chat clicked', selectedListing.id)}
+                    className="w-full py-5 rounded-2xl font-bold text-xl flex items-center justify-center gap-3 shadow-xl text-white"
+                    style={{ backgroundColor: '#1e90ff', boxShadow: '0 8px 32px rgba(30,144,255,0.4)' }}
+                  >
+                    <MessageSquare className="w-7 h-7" />
+                    Click here to chat with the owner
+                  </motion.button>
                 </div>
               </div>
             </motion.div>
