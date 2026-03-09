@@ -58,7 +58,7 @@ const Marketplace = () => {
     setLoadingListings(true);
     let query = supabase
       .from("listings")
-      .select("id, title, price, category, condition, image_url, status, user_id, created_at, profiles(display_name)")
+      .select("id, title, price, category, condition, image_url, status, user_id, created_at")
       .eq("status", "active")
       .order("created_at", { ascending: false });
 
@@ -68,9 +68,29 @@ const Marketplace = () => {
     const { data, error } = await query;
     if (error) {
       toast({ title: "Error loading listings", description: error.message, variant: "destructive" });
-    } else {
-      setListings((data as Listing[]) ?? []);
+      setLoadingListings(false);
+      return;
     }
+
+    const rawListings = (data ?? []) as Omit<Listing, "profiles">[];
+
+    // Batch-fetch seller display names
+    const uniqueUserIds = [...new Set(rawListings.map((l) => l.user_id))];
+    let profileMap: Record<string, string | null> = {};
+    if (uniqueUserIds.length > 0) {
+      const { data: profiles } = await supabase
+        .from("profiles")
+        .select("id, display_name")
+        .in("id", uniqueUserIds);
+      (profiles ?? []).forEach((p) => { profileMap[p.id] = p.display_name; });
+    }
+
+    setListings(
+      rawListings.map((l) => ({
+        ...l,
+        profiles: { display_name: profileMap[l.user_id] ?? null },
+      }))
+    );
     setLoadingListings(false);
   }, [activeCategory, searchQuery, toast]);
 
