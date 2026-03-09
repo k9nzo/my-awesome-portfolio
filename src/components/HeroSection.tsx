@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { useRef } from "react";
 
 const easeOut = [0.22, 1, 0.36, 1] as const;
