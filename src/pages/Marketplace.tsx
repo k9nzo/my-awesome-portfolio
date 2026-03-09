@@ -367,25 +367,27 @@ const Marketplace = () => {
 
                 {/* Content */}
                 <div className="p-6 md:p-8">
-                  {/* Title row with chat button */}
-                  <div className="flex items-center gap-3 mb-2">
+                  {/* Chat button + Title & Price row */}
+                  <div className="flex items-start gap-4 mb-5">
                     <motion.button
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                       onClick={() => console.log('Chat clicked', selectedListing.id)}
-                      className="flex-shrink-0 px-3 py-2 rounded-lg font-medium text-sm flex items-center gap-2 text-white"
+                      className="flex-shrink-0 px-2.5 py-1.5 rounded-md font-medium text-xs flex items-center gap-1.5 text-white mt-1"
                       style={{ backgroundColor: '#1e90ff' }}
                     >
-                      <MessageSquare className="w-4 h-4" />
+                      <MessageSquare className="w-3.5 h-3.5" />
                       Chat
                     </motion.button>
-                    <h2 className="font-display text-2xl md:text-3xl font-bold leading-tight">
-                      {selectedListing.title}
-                    </h2>
+                    <div>
+                      <h2 className="font-display text-2xl md:text-3xl font-bold leading-tight">
+                        {selectedListing.title}
+                      </h2>
+                      <p className="text-primary font-bold text-2xl mt-1">
+                        {formatPrice(selectedListing.price)}
+                      </p>
+                    </div>
                   </div>
-                  <p className="text-primary font-bold text-3xl mb-5">
-                    {formatPrice(selectedListing.price)}
-                  </p>
 
                   {selectedListing.description && (
                     <p className="text-muted-foreground text-sm leading-relaxed mb-6 p-4 bg-muted/40 rounded-xl border border-border/50">
