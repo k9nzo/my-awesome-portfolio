@@ -54,6 +54,7 @@ const Marketplace = () => {
   const [wishlistIds, setWishlistIds] = useState<Set<string>>(new Set());
   const [authOpen, setAuthOpen] = useState(false);
   const [sellOpen, setSellOpen] = useState(false);
+  const [chatConv, setChatConv] = useState<{ id: string; sellerName: string; listingTitle: string } | null>(null);
 
   const fetchListings = useCallback(async () => {
     setLoadingListings(true);
