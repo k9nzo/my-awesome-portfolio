@@ -368,16 +368,16 @@ const Marketplace = () => {
                 {/* Content */}
                 <div className="p-6 md:p-8">
                   {/* Chat button + Title & Price row */}
-                  <div className="flex items-start gap-4 mb-5">
+                  <div className="flex items-center gap-3 mb-5">
                     <motion.button
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
+                      whileHover={{ scale: 1.1 }}
+                      whileTap={{ scale: 0.9 }}
                       onClick={() => console.log('Chat clicked', selectedListing.id)}
-                      className="flex-shrink-0 px-2.5 py-1.5 rounded-md font-medium text-xs flex items-center gap-1.5 text-white mt-1"
+                      className="flex-shrink-0 w-7 h-7 rounded-md flex items-center justify-center text-white"
                       style={{ backgroundColor: '#1e90ff' }}
+                      title="Chat with seller"
                     >
-                      <MessageSquare className="w-3.5 h-3.5" />
-                      Chat
+                      <MessageSquare className="w-3 h-3" />
                     </motion.button>
                     <div>
                       <h2 className="font-display text-2xl md:text-3xl font-bold leading-tight">
