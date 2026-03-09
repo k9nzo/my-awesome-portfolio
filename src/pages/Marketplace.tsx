@@ -120,15 +120,42 @@ const Marketplace = () => {
     }
   };
 
-  const handleBuyNow = (listing: Listing) => {
+  const handleChatWithSeller = async (listing: Listing) => {
     if (!user) { setAuthOpen(true); return; }
     if (listing.user_id === user.id) {
-      toast({ title: "That's your listing!", description: "You can't buy your own item." });
+      toast({ title: "That's your listing!" });
       return;
     }
-    toast({
-      title: `Contact seller about "${listing.title}"`,
-      description: "Messaging feature coming soon — use the chat button to reach the seller.",
+
+    // Check for existing conversation
+    const { data: existing } = await supabase
+      .from("conversations")
+      .select("id")
+      .eq("listing_id", listing.id)
+      .eq("buyer_id", user.id)
+      .eq("seller_id", listing.user_id)
+      .maybeSingle();
+
+    let convId: string;
+    if (existing) {
+      convId = existing.id;
+    } else {
+      const { data: newConv, error } = await supabase
+        .from("conversations")
+        .insert({ listing_id: listing.id, buyer_id: user.id, seller_id: listing.user_id })
+        .select("id")
+        .single();
+      if (error || !newConv) {
+        toast({ title: "Failed to start conversation", variant: "destructive" });
+        return;
+      }
+      convId = newConv.id;
+    }
+
+    setChatConv({
+      id: convId,
+      sellerName: listing.profiles?.display_name ?? "Seller",
+      listingTitle: listing.title,
     });
   };
 
