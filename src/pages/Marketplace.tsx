@@ -12,6 +12,7 @@ import AuthModal from "@/components/tradehub/AuthModal";
 import SellItemModal from "@/components/tradehub/SellItemModal";
 import ProfileMenu from "@/components/tradehub/ProfileMenu";
 import ChatModal from "@/components/tradehub/ChatModal";
+import DarkModeToggle from "@/components/DarkModeToggle";
 import { useToast } from "@/hooks/use-toast";
 
 const fadeUp = {
