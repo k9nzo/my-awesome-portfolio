@@ -57,6 +57,51 @@ const Marketplace = () => {
   const [authOpen, setAuthOpen] = useState(false);
   const [sellOpen, setSellOpen] = useState(false);
   const [selectedListing, setSelectedListing] = useState<Listing | null>(null);
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatConversationId, setChatConversationId] = useState<string | null>(null);
+  const [chatSellerName, setChatSellerName] = useState("");
+  const [chatListingTitle, setChatListingTitle] = useState("");
+
+  const handleChatWithSeller = async (listing: Listing) => {
+    if (!user) {
+      setAuthOpen(true);
+      return;
+    }
+    if (user.id === listing.user_id) {
+      toast({ title: "You can't chat with yourself", variant: "destructive" });
+      return;
+    }
+
+    // Check for existing conversation
+    const { data: existing } = await supabase
+      .from("conversations")
+      .select("id")
+      .eq("listing_id", listing.id)
+      .eq("buyer_id", user.id)
+      .eq("seller_id", listing.user_id)
+      .maybeSingle();
+
+    let convId = existing?.id;
+
+    if (!convId) {
+      const { data: newConv, error } = await supabase
+        .from("conversations")
+        .insert({ listing_id: listing.id, buyer_id: user.id, seller_id: listing.user_id })
+        .select("id")
+        .single();
+
+      if (error) {
+        toast({ title: "Could not start conversation", variant: "destructive" });
+        return;
+      }
+      convId = newConv.id;
+    }
+
+    setChatConversationId(convId);
+    setChatSellerName(listing.profiles?.display_name ?? "Seller");
+    setChatListingTitle(listing.title);
+    setChatOpen(true);
+  };
 
   const fetchListings = useCallback(async () => {
     setLoadingListings(true);
