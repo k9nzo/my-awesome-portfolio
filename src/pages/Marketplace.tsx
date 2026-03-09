@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
   ArrowLeft, Search, ShoppingCart, Tag, Star, MessageSquare,
-  Shield, TrendingUp, Plus, Heart, LogIn, LogOut, User,
+  Shield, TrendingUp, Plus, Heart, LogIn,
   Loader2, Package
 } from "lucide-react";
 import { useState, useEffect, useCallback } from "react";
@@ -10,6 +10,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import AuthModal from "@/components/tradehub/AuthModal";
 import SellItemModal from "@/components/tradehub/SellItemModal";
+import ProfileMenu from "@/components/tradehub/ProfileMenu";
+import ChatModal from "@/components/tradehub/ChatModal";
 import { useToast } from "@/hooks/use-toast";
 
 const fadeUp = {
@@ -43,7 +45,7 @@ interface Listing {
 }
 
 const Marketplace = () => {
-  const { user, signOut } = useAuth();
+  const { user } = useAuth();
   const { toast } = useToast();
 
   const [activeCategory, setActiveCategory] = useState("All");
@@ -53,6 +55,7 @@ const Marketplace = () => {
   const [wishlistIds, setWishlistIds] = useState<Set<string>>(new Set());
   const [authOpen, setAuthOpen] = useState(false);
   const [sellOpen, setSellOpen] = useState(false);
+  const [chatConv, setChatConv] = useState<{ id: string; sellerName: string; listingTitle: string } | null>(null);
 
   const fetchListings = useCallback(async () => {
     setLoadingListings(true);
@@ -118,15 +121,42 @@ const Marketplace = () => {
     }
   };
 
-  const handleBuyNow = (listing: Listing) => {
+  const handleChatWithSeller = async (listing: Listing) => {
     if (!user) { setAuthOpen(true); return; }
     if (listing.user_id === user.id) {
-      toast({ title: "That's your listing!", description: "You can't buy your own item." });
+      toast({ title: "That's your listing!" });
       return;
     }
-    toast({
-      title: `Contact seller about "${listing.title}"`,
-      description: "Messaging feature coming soon — use the chat button to reach the seller.",
+
+    // Check for existing conversation
+    const { data: existing } = await supabase
+      .from("conversations")
+      .select("id")
+      .eq("listing_id", listing.id)
+      .eq("buyer_id", user.id)
+      .eq("seller_id", listing.user_id)
+      .maybeSingle();
+
+    let convId: string;
+    if (existing) {
+      convId = existing.id;
+    } else {
+      const { data: newConv, error } = await supabase
+        .from("conversations")
+        .insert({ listing_id: listing.id, buyer_id: user.id, seller_id: listing.user_id })
+        .select("id")
+        .single();
+      if (error || !newConv) {
+        toast({ title: "Failed to start conversation", variant: "destructive" });
+        return;
+      }
+      convId = newConv.id;
+    }
+
+    setChatConv({
+      id: convId,
+      sellerName: listing.profiles?.display_name ?? "Seller",
+      listingTitle: listing.title,
     });
   };
 
@@ -160,19 +190,7 @@ const Marketplace = () => {
               <Plus className="w-4 h-4" /> Sell Item
             </motion.button>
             {user ? (
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
-                  <User className="w-4 h-4 text-primary" />
-                </div>
-                <motion.button
-                  whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
-                  onClick={signOut}
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                  title="Sign out"
-                >
-                  <LogOut className="w-4 h-4" />
-                </motion.button>
-              </div>
+              <ProfileMenu />
             ) : (
               <motion.button
                 whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
@@ -299,11 +317,12 @@ const Marketplace = () => {
                         </span>
                         <motion.button
                           whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
-                          onClick={() => handleBuyNow(item)}
+                          onClick={() => handleChatWithSeller(item)}
                           disabled={isOwn}
-                          className="bg-primary text-primary-foreground text-xs px-4 py-1.5 rounded-full font-medium disabled:opacity-40 disabled:cursor-not-allowed"
+                          className="bg-primary text-primary-foreground text-xs px-4 py-1.5 rounded-full font-medium flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
                         >
-                          {isOwn ? "Your item" : "Buy Now"}
+                          <MessageSquare className="w-3 h-3" />
+                          {isOwn ? "Your item" : "Chat with Seller"}
                         </motion.button>
                       </div>
                     </div>
@@ -342,6 +361,15 @@ const Marketplace = () => {
         onClose={() => setSellOpen(false)}
         onSuccess={fetchListings}
       />
+      {chatConv && (
+        <ChatModal
+          open={!!chatConv}
+          onClose={() => setChatConv(null)}
+          conversationId={chatConv.id}
+          otherUserName={chatConv.sellerName}
+          listingTitle={chatConv.listingTitle}
+        />
+      )}
     </div>
   );
 };
