@@ -1,9 +1,9 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
-  ArrowLeft, Search, ShoppingCart, Tag, Star, MessageSquare,
+  ArrowLeft, Search, ShoppingCart, Star, MessageSquare,
   Shield, TrendingUp, Plus, Heart, LogIn,
-  Loader2, Package
+  Loader2, Package, X, User
 } from "lucide-react";
 import { useState, useEffect, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -11,7 +11,6 @@ import { useAuth } from "@/hooks/useAuth";
 import AuthModal from "@/components/tradehub/AuthModal";
 import SellItemModal from "@/components/tradehub/SellItemModal";
 import ProfileMenu from "@/components/tradehub/ProfileMenu";
-import ChatModal from "@/components/tradehub/ChatModal";
 import { useToast } from "@/hooks/use-toast";
 
 const fadeUp = {
@@ -38,6 +37,7 @@ interface Listing {
   category: string;
   condition: string;
   image_url: string | null;
+  description?: string | null;
   status: string;
   user_id: string;
   created_at: string;
@@ -55,13 +55,13 @@ const Marketplace = () => {
   const [wishlistIds, setWishlistIds] = useState<Set<string>>(new Set());
   const [authOpen, setAuthOpen] = useState(false);
   const [sellOpen, setSellOpen] = useState(false);
-  const [chatConv, setChatConv] = useState<{ id: string; sellerName: string; listingTitle: string } | null>(null);
+  const [selectedListing, setSelectedListing] = useState<Listing | null>(null);
 
   const fetchListings = useCallback(async () => {
     setLoadingListings(true);
     let query = supabase
       .from("listings")
-      .select("id, title, price, category, condition, image_url, status, user_id, created_at")
+      .select("id, title, price, category, condition, image_url, description, status, user_id, created_at")
       .eq("status", "active")
       .order("created_at", { ascending: false });
 
@@ -77,7 +77,6 @@ const Marketplace = () => {
 
     const rawListings = (data ?? []) as Omit<Listing, "profiles">[];
 
-    // Batch-fetch seller display names
     const uniqueUserIds = [...new Set(rawListings.map((l) => l.user_id))];
     let profileMap: Record<string, string | null> = {};
     if (uniqueUserIds.length > 0) {
@@ -109,7 +108,8 @@ const Marketplace = () => {
   useEffect(() => { fetchListings(); }, [fetchListings]);
   useEffect(() => { fetchWishlist(); }, [fetchWishlist]);
 
-  const toggleWishlist = async (listingId: string) => {
+  const toggleWishlist = async (e: React.MouseEvent, listingId: string) => {
+    e.stopPropagation();
     if (!user) { setAuthOpen(true); return; }
     const isWishlisted = wishlistIds.has(listingId);
     if (isWishlisted) {
@@ -121,45 +121,6 @@ const Marketplace = () => {
     }
   };
 
-  const handleChatWithSeller = async (listing: Listing) => {
-    if (!user) { setAuthOpen(true); return; }
-    if (listing.user_id === user.id) {
-      toast({ title: "That's your listing!" });
-      return;
-    }
-
-    // Check for existing conversation
-    const { data: existing } = await supabase
-      .from("conversations")
-      .select("id")
-      .eq("listing_id", listing.id)
-      .eq("buyer_id", user.id)
-      .eq("seller_id", listing.user_id)
-      .maybeSingle();
-
-    let convId: string;
-    if (existing) {
-      convId = existing.id;
-    } else {
-      const { data: newConv, error } = await supabase
-        .from("conversations")
-        .insert({ listing_id: listing.id, buyer_id: user.id, seller_id: listing.user_id })
-        .select("id")
-        .single();
-      if (error || !newConv) {
-        toast({ title: "Failed to start conversation", variant: "destructive" });
-        return;
-      }
-      convId = newConv.id;
-    }
-
-    setChatConv({
-      id: convId,
-      sellerName: listing.profiles?.display_name ?? "Seller",
-      listingTitle: listing.title,
-    });
-  };
-
   const handleSellClick = () => {
     if (!user) { setAuthOpen(true); return; }
     setSellOpen(true);
@@ -167,6 +128,8 @@ const Marketplace = () => {
 
   const formatPrice = (price: number) =>
     `RWF ${price.toLocaleString("en-RW", { minimumFractionDigits: 0 })}`;
+
+  const isOwnSelected = selectedListing ? user?.id === selectedListing.user_id : false;
 
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
@@ -275,7 +238,8 @@ const Marketplace = () => {
                   <motion.div
                     key={item.id} custom={i}
                     initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
-                    className="group bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/30 hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500"
+                    onClick={() => setSelectedListing(item)}
+                    className="group bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/30 hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 cursor-pointer"
                   >
                     <div className="relative overflow-hidden h-48 bg-muted">
                       {item.image_url ? (
@@ -294,7 +258,7 @@ const Marketplace = () => {
                       </div>
                       <motion.button
                         whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }}
-                        onClick={() => toggleWishlist(item.id)}
+                        onClick={(e) => toggleWishlist(e, item.id)}
                         className="absolute top-3 right-3 bg-card/90 backdrop-blur-sm p-2 rounded-full border border-border"
                       >
                         <Heart className={`w-4 h-4 transition-colors ${isWishlisted ? "fill-red-500 text-red-500" : "text-muted-foreground"}`} />
@@ -310,20 +274,12 @@ const Marketplace = () => {
                         <h3 className="font-display font-semibold leading-tight">{item.title}</h3>
                         <span className="text-xs text-muted-foreground bg-muted px-2 py-0.5 rounded-full whitespace-nowrap">{item.category}</span>
                       </div>
-                      <p className="text-primary font-bold text-lg mb-2">{formatPrice(item.price)}</p>
+                      <p className="text-primary font-bold text-lg mb-3">{formatPrice(item.price)}</p>
                       <div className="flex items-center justify-between">
                         <span className="text-xs text-muted-foreground">
                           by {item.profiles?.display_name ?? "Unknown"}
                         </span>
-                        <motion.button
-                          whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
-                          onClick={() => handleChatWithSeller(item)}
-                          disabled={isOwn}
-                          className="bg-primary text-primary-foreground text-xs px-4 py-1.5 rounded-full font-medium flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
-                        >
-                          <MessageSquare className="w-3 h-3" />
-                          {isOwn ? "Your item" : "Chat with Seller"}
-                        </motion.button>
+                        <span className="text-xs text-muted-foreground/50 italic">Tap to view →</span>
                       </div>
                     </div>
                   </motion.div>
@@ -354,6 +310,112 @@ const Marketplace = () => {
         </section>
       </main>
 
+      {/* Item Detail Modal */}
+      <AnimatePresence>
+        {selectedListing && (
+          <>
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              onClick={() => setSelectedListing(null)}
+              className="fixed inset-0 z-50 bg-background/80 backdrop-blur-md"
+            />
+
+            {/* Detail Panel */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.88, y: 50 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.88, y: 50 }}
+              transition={{ type: "spring", stiffness: 280, damping: 26 }}
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none"
+            >
+              <div
+                className="pointer-events-auto bg-card border border-border rounded-3xl overflow-hidden w-full max-w-2xl shadow-2xl shadow-black/50 max-h-[90vh] overflow-y-auto"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {/* Image */}
+                <div className="relative h-72 md:h-96 bg-muted flex-shrink-0">
+                  {selectedListing.image_url ? (
+                    <img
+                      src={selectedListing.image_url}
+                      alt={selectedListing.title}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center gap-3">
+                      <Package className="w-24 h-24 text-muted-foreground/20" />
+                      <span className="text-muted-foreground/40 text-sm">No image</span>
+                    </div>
+                  )}
+                  {/* Close */}
+                  <button
+                    onClick={() => setSelectedListing(null)}
+                    className="absolute top-4 right-4 bg-background/80 backdrop-blur-sm p-2 rounded-full border border-border hover:bg-background transition-colors"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                  {/* Badges */}
+                  <div className="absolute bottom-4 left-4 flex gap-2">
+                    <span className="bg-card/90 backdrop-blur-sm text-xs px-3 py-1.5 rounded-full border border-border font-medium">
+                      {selectedListing.condition}
+                    </span>
+                    <span className="bg-card/90 backdrop-blur-sm text-xs px-3 py-1.5 rounded-full border border-border font-medium">
+                      {selectedListing.category}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Content */}
+                <div className="p-6 md:p-8">
+                  <h2 className="font-display text-2xl md:text-3xl font-bold mb-2 leading-tight">
+                    {selectedListing.title}
+                  </h2>
+                  <p className="text-primary font-bold text-3xl mb-5">
+                    {formatPrice(selectedListing.price)}
+                  </p>
+
+                  {selectedListing.description && (
+                    <p className="text-muted-foreground text-sm leading-relaxed mb-6 p-4 bg-muted/40 rounded-xl border border-border/50">
+                      {selectedListing.description}
+                    </p>
+                  )}
+
+                  {/* Seller info */}
+                  <div className="flex items-center gap-3 mb-6 p-4 bg-muted/50 rounded-2xl border border-border/50">
+                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                      <User className="w-5 h-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground">Listed by</p>
+                      <p className="font-semibold text-sm">
+                        {selectedListing.profiles?.display_name ?? "Unknown Seller"}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* CTA */}
+                  {isOwnSelected ? (
+                    <div className="w-full py-4 rounded-2xl bg-muted text-center text-muted-foreground font-medium border border-border/50">
+                      This is your listing
+                    </div>
+                  ) : (
+                    <motion.button
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.97 }}
+                      onClick={() => console.log('Chat clicked', selectedListing.id)}
+                      className="w-full py-5 rounded-2xl bg-primary text-primary-foreground font-bold text-xl flex items-center justify-center gap-3 shadow-xl shadow-primary/30"
+                    >
+                      <MessageSquare className="w-7 h-7" />
+                      Click here to chat with the owner
+                    </motion.button>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
       {/* Modals */}
       <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
       <SellItemModal
@@ -361,15 +423,6 @@ const Marketplace = () => {
         onClose={() => setSellOpen(false)}
         onSuccess={fetchListings}
       />
-      {chatConv && (
-        <ChatModal
-          open={!!chatConv}
-          onClose={() => setChatConv(null)}
-          conversationId={chatConv.id}
-          otherUserName={chatConv.sellerName}
-          listingTitle={chatConv.listingTitle}
-        />
-      )}
     </div>
   );
 };
