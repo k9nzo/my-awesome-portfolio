@@ -367,21 +367,35 @@ const Marketplace = () => {
 
                 {/* Content */}
                 <div className="p-6 md:p-8">
-                  <h2 className="font-display text-2xl md:text-3xl font-bold mb-2 leading-tight">
-                    {selectedListing.title}
-                  </h2>
-                  <p className="text-primary font-bold text-3xl mb-5">
-                    {formatPrice(selectedListing.price)}
-                  </p>
+                  {/* Title row with chat button */}
+                  <div className="flex items-start gap-4 mb-4">
+                    <motion.button
+                      whileHover={{ scale: 1.08 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => console.log('Chat clicked', selectedListing.id)}
+                      className="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-white shadow-lg"
+                      style={{ backgroundColor: '#1e90ff', boxShadow: '0 4px 16px rgba(30,144,255,0.4)' }}
+                    >
+                      <MessageSquare className="w-5 h-5" />
+                    </motion.button>
+                    <div className="flex-1 min-w-0">
+                      <h2 className="font-display text-xl md:text-2xl font-bold leading-tight mb-1">
+                        {selectedListing.title}
+                      </h2>
+                      <p className="text-primary font-bold text-2xl">
+                        {formatPrice(selectedListing.price)}
+                      </p>
+                    </div>
+                  </div>
 
                   {selectedListing.description && (
-                    <p className="text-muted-foreground text-sm leading-relaxed mb-6 p-4 bg-muted/40 rounded-xl border border-border/50">
+                    <p className="text-muted-foreground text-sm leading-relaxed mb-5 p-4 bg-muted/40 rounded-xl border border-border/50">
                       {selectedListing.description}
                     </p>
                   )}
 
                   {/* Seller info */}
-                  <div className="flex items-center gap-3 mb-6 p-4 bg-muted/50 rounded-2xl border border-border/50">
+                  <div className="flex items-center gap-3 p-4 bg-muted/50 rounded-2xl border border-border/50">
                     <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
                       <User className="w-5 h-5 text-primary" />
                     </div>
@@ -392,18 +406,6 @@ const Marketplace = () => {
                       </p>
                     </div>
                   </div>
-
-                  {/* CTA */}
-                  <motion.button
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.97 }}
-                    onClick={() => console.log('Chat clicked', selectedListing.id)}
-                    className="w-full py-5 rounded-2xl font-bold text-xl flex items-center justify-center gap-3 shadow-xl text-white"
-                    style={{ backgroundColor: '#1e90ff', boxShadow: '0 8px 32px rgba(30,144,255,0.4)' }}
-                  >
-                    <MessageSquare className="w-7 h-7" />
-                    Click here to chat with the owner
-                  </motion.button>
                 </div>
               </div>
             </motion.div>
