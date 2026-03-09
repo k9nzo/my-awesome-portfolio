@@ -12,6 +12,7 @@ import AuthModal from "@/components/tradehub/AuthModal";
 import SellItemModal from "@/components/tradehub/SellItemModal";
 import ProfileMenu from "@/components/tradehub/ProfileMenu";
 import ChatModal from "@/components/tradehub/ChatModal";
+import DarkModeToggle from "@/components/DarkModeToggle";
 import { useToast } from "@/hooks/use-toast";
 
 const fadeUp = {
@@ -188,18 +189,18 @@ const Marketplace = () => {
         <div className="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors">
             <ArrowLeft className="w-4 h-4" />
-            <span className="hidden sm:inline text-sm">Back</span>
+            <span className="text-sm">Back</span>
           </Link>
           <h1 className="font-display font-bold text-base sm:text-lg">TradeHub</h1>
-          <div className="flex items-center gap-1.5 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <DarkModeToggle />
             <motion.button
               whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
               onClick={handleSellClick}
-              className="bg-primary text-primary-foreground px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-1 sm:gap-2"
+              className="bg-primary text-primary-foreground px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5"
             >
               <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-              <span className="hidden xs:inline">Sell</span>
-              <span className="hidden sm:inline"> Item</span>
+              Sell Item
             </motion.button>
             {user ? (
               <ProfileMenu />
@@ -207,10 +208,10 @@ const Marketplace = () => {
               <motion.button
                 whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
                 onClick={() => setAuthOpen(true)}
-                className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm text-muted-foreground hover:text-foreground transition-colors"
+                className="flex items-center gap-1.5 text-xs sm:text-sm text-muted-foreground hover:text-foreground transition-colors"
               >
                 <LogIn className="w-4 h-4" />
-                <span className="hidden sm:inline">Sign In</span>
+                Sign In
               </motion.button>
             )}
             <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground" />
@@ -455,8 +456,7 @@ const Marketplace = () => {
                       className="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-primary-foreground text-xs font-medium bg-primary hover:bg-primary/90 transition-colors"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
-                      <span className="hidden sm:inline">Chat with Owner</span>
-                      <span className="sm:hidden">Chat Owner</span>
+                      Chat with Owner
                     </motion.button>
                   </div>
 

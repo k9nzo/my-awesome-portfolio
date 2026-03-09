@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
+import DarkModeToggle from "@/components/DarkModeToggle";
 
 const links = [
   { label: "About", href: "#about" },
@@ -58,6 +59,7 @@ const Navbar = () => {
               <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary rounded-full transition-all duration-300 group-hover:w-6" />
             </motion.a>
           ))}
+          <DarkModeToggle />
         </div>
         <motion.button
           whileTap={{ scale: 0.9 }}
@@ -105,6 +107,9 @@ const Navbar = () => {
                   {l.label}
                 </motion.a>
               ))}
+              <div className="pt-2 px-3">
+                <DarkModeToggle />
+              </div>
             </div>
           </motion.div>
         )}
