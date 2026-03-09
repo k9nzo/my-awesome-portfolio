@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { useRef } from "react";
 
 const easeOut = [0.22, 1, 0.36, 1] as const;
@@ -33,7 +33,7 @@ const HeroSection = () => {
   const lastName = "Clay";
 
   return (
-    <section ref={sectionRef} className="relative min-h-screen flex flex-col justify-center px-6 md:px-16 lg:px-24 overflow-hidden">
+    <section ref={sectionRef} className="relative min-h-[80vh] flex flex-col justify-center px-6 md:px-16 lg:px-24 overflow-hidden">
       {/* Animated gradient orbs */}
       <motion.div
         animate={{
@@ -159,17 +159,6 @@ const HeroSection = () => {
         </motion.div>
       </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 0.8 }}
-        style={{ y: y2 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2"
-      >
-        <motion.div animate={{ y: [0, 10, 0] }} transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}>
-          <ArrowDown className="w-5 h-5 text-muted-foreground" />
-        </motion.div>
-      </motion.div>
     </section>
   );
 };
