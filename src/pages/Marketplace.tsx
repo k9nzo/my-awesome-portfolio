@@ -1,23 +1,26 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Search, ShoppingCart, Tag, Star, MessageSquare, Shield, TrendingUp, Plus, Heart } from "lucide-react";
-import { useState } from "react";
+import {
+  ArrowLeft, Search, ShoppingCart, Tag, Star, MessageSquare,
+  Shield, TrendingUp, Plus, Heart, LogIn, LogOut, User,
+  Loader2, Package
+} from "lucide-react";
+import { useState, useEffect, useCallback } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+import AuthModal from "@/components/tradehub/AuthModal";
+import SellItemModal from "@/components/tradehub/SellItemModal";
+import { useToast } from "@/hooks/use-toast";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
-  visible: (i: number) => ({ opacity: 1, y: 0, transition: { delay: i * 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] as const } }),
+  visible: (i: number) => ({
+    opacity: 1, y: 0,
+    transition: { delay: i * 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] as const },
+  }),
 };
 
-const categories = ["All", "Electronics", "Fashion", "Home", "Sports", "Books", "Vehicles"];
-
-const listings = [
-  { id: 1, title: "MacBook Pro 2023", price: "RWF 850,000", seller: "Jean P.", rating: 4.8, image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=300&fit=crop", category: "Electronics", condition: "Like New" },
-  { id: 2, title: "Nike Air Max 90", price: "RWF 45,000", seller: "Aline M.", rating: 4.5, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=300&fit=crop", category: "Fashion", condition: "New" },
-  { id: 3, title: "Mountain Bike", price: "RWF 120,000", seller: "Eric K.", rating: 4.9, image: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop", category: "Sports", condition: "Good" },
-  { id: 4, title: "Samsung 4K TV 55\"", price: "RWF 320,000", seller: "Grace N.", rating: 4.7, image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=400&h=300&fit=crop", category: "Electronics", condition: "Like New" },
-  { id: 5, title: "Leather Sofa Set", price: "RWF 280,000", seller: "David R.", rating: 4.6, image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&h=300&fit=crop", category: "Home", condition: "Good" },
-  { id: 6, title: "iPhone 14 Pro", price: "RWF 650,000", seller: "Marie C.", rating: 4.9, image: "https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?w=400&h=300&fit=crop", category: "Electronics", condition: "Like New" },
-];
+const CATEGORIES = ["All", "Electronics", "Fashion", "Home", "Sports", "Books", "Vehicles", "Other"];
 
 const features = [
   { icon: Shield, title: "Secure Payments", desc: "Escrow-protected transactions keep both buyer and seller safe." },
@@ -26,9 +29,94 @@ const features = [
   { icon: TrendingUp, title: "Price Insights", desc: "Smart pricing suggestions based on market trends." },
 ];
 
+interface Listing {
+  id: string;
+  title: string;
+  price: number;
+  category: string;
+  condition: string;
+  image_url: string | null;
+  status: string;
+  user_id: string;
+  created_at: string;
+  profiles?: { display_name: string | null } | null;
+}
+
 const Marketplace = () => {
+  const { user, signOut } = useAuth();
+  const { toast } = useToast();
+
   const [activeCategory, setActiveCategory] = useState("All");
-  const filtered = activeCategory === "All" ? listings : listings.filter(l => l.category === activeCategory);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [listings, setListings] = useState<Listing[]>([]);
+  const [loadingListings, setLoadingListings] = useState(true);
+  const [wishlistIds, setWishlistIds] = useState<Set<string>>(new Set());
+  const [authOpen, setAuthOpen] = useState(false);
+  const [sellOpen, setSellOpen] = useState(false);
+
+  const fetchListings = useCallback(async () => {
+    setLoadingListings(true);
+    let query = supabase
+      .from("listings")
+      .select("id, title, price, category, condition, image_url, status, user_id, created_at, profiles(display_name)")
+      .eq("status", "active")
+      .order("created_at", { ascending: false });
+
+    if (activeCategory !== "All") query = query.eq("category", activeCategory);
+    if (searchQuery.trim()) query = query.ilike("title", `%${searchQuery.trim()}%`);
+
+    const { data, error } = await query;
+    if (error) {
+      toast({ title: "Error loading listings", description: error.message, variant: "destructive" });
+    } else {
+      setListings((data as Listing[]) ?? []);
+    }
+    setLoadingListings(false);
+  }, [activeCategory, searchQuery, toast]);
+
+  const fetchWishlist = useCallback(async () => {
+    if (!user) return setWishlistIds(new Set());
+    const { data } = await supabase
+      .from("wishlists")
+      .select("listing_id")
+      .eq("user_id", user.id);
+    setWishlistIds(new Set((data ?? []).map((w) => w.listing_id)));
+  }, [user]);
+
+  useEffect(() => { fetchListings(); }, [fetchListings]);
+  useEffect(() => { fetchWishlist(); }, [fetchWishlist]);
+
+  const toggleWishlist = async (listingId: string) => {
+    if (!user) { setAuthOpen(true); return; }
+    const isWishlisted = wishlistIds.has(listingId);
+    if (isWishlisted) {
+      await supabase.from("wishlists").delete().eq("user_id", user.id).eq("listing_id", listingId);
+      setWishlistIds((prev) => { const n = new Set(prev); n.delete(listingId); return n; });
+    } else {
+      await supabase.from("wishlists").insert({ user_id: user.id, listing_id: listingId });
+      setWishlistIds((prev) => new Set(prev).add(listingId));
+    }
+  };
+
+  const handleBuyNow = (listing: Listing) => {
+    if (!user) { setAuthOpen(true); return; }
+    if (listing.user_id === user.id) {
+      toast({ title: "That's your listing!", description: "You can't buy your own item." });
+      return;
+    }
+    toast({
+      title: `Contact seller about "${listing.title}"`,
+      description: "Messaging feature coming soon — use the chat button to reach the seller.",
+    });
+  };
+
+  const handleSellClick = () => {
+    if (!user) { setAuthOpen(true); return; }
+    setSellOpen(true);
+  };
+
+  const formatPrice = (price: number) =>
+    `RWF ${price.toLocaleString("en-RW", { minimumFractionDigits: 0 })}`;
 
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
@@ -44,9 +132,36 @@ const Marketplace = () => {
           </Link>
           <h1 className="font-display font-bold text-lg">TradeHub</h1>
           <div className="flex items-center gap-3">
-            <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="bg-primary text-primary-foreground px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2">
+            <motion.button
+              whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+              onClick={handleSellClick}
+              className="bg-primary text-primary-foreground px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2"
+            >
               <Plus className="w-4 h-4" /> Sell Item
             </motion.button>
+            {user ? (
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+                  <User className="w-4 h-4 text-primary" />
+                </div>
+                <motion.button
+                  whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+                  onClick={signOut}
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                  title="Sign out"
+                >
+                  <LogOut className="w-4 h-4" />
+                </motion.button>
+              </div>
+            ) : (
+              <motion.button
+                whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+                onClick={() => setAuthOpen(true)}
+                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <LogIn className="w-4 h-4" /> Sign In
+              </motion.button>
+            )}
             <ShoppingCart className="w-5 h-5 text-muted-foreground" />
           </div>
         </div>
@@ -68,43 +183,115 @@ const Marketplace = () => {
           {/* Search */}
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="max-w-2xl mx-auto relative mb-12">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-            <input type="text" placeholder="Search for items..." className="w-full bg-card border border-border rounded-2xl pl-12 pr-6 py-4 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition-all" />
+            <input
+              type="text"
+              placeholder="Search for items..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-card border border-border rounded-2xl pl-12 pr-6 py-4 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition-all"
+            />
           </motion.div>
 
           {/* Categories */}
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="flex flex-wrap justify-center gap-3 mb-16">
-            {categories.map(cat => (
-              <button key={cat} onClick={() => setActiveCategory(cat)} className={`px-5 py-2 rounded-full text-sm font-medium transition-all ${activeCategory === cat ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20" : "bg-card border border-border text-muted-foreground hover:border-primary/30"}`}>
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`px-5 py-2 rounded-full text-sm font-medium transition-all ${activeCategory === cat ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20" : "bg-card border border-border text-muted-foreground hover:border-primary/30"}`}
+              >
                 {cat}
               </button>
             ))}
           </motion.div>
 
           {/* Listings Grid */}
-          <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filtered.map((item, i) => (
-              <motion.div key={item.id} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="group bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/30 hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500">
-                <div className="relative overflow-hidden h-48">
-                  <motion.img src={item.image} alt={item.title} className="w-full h-full object-cover" whileHover={{ scale: 1.08 }} transition={{ duration: 0.6 }} loading="lazy" />
-                  <div className="absolute top-3 left-3 bg-card/90 backdrop-blur-sm text-xs px-3 py-1 rounded-full border border-border">{item.condition}</div>
-                  <motion.button whileHover={{ scale: 1.2 }} className="absolute top-3 right-3 bg-card/90 backdrop-blur-sm p-2 rounded-full border border-border">
-                    <Heart className="w-4 h-4 text-muted-foreground" />
-                  </motion.button>
-                </div>
-                <div className="p-5 text-left">
-                  <div className="flex items-center justify-between mb-1">
-                    <h3 className="font-display font-semibold">{item.title}</h3>
-                    <div className="flex items-center gap-1 text-xs text-muted-foreground"><Star className="w-3 h-3 fill-primary text-primary" />{item.rating}</div>
-                  </div>
-                  <p className="text-primary font-bold text-lg mb-2">{item.price}</p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs text-muted-foreground">by {item.seller}</span>
-                    <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="bg-primary text-primary-foreground text-xs px-4 py-1.5 rounded-full font-medium">Buy Now</motion.button>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          {loadingListings ? (
+            <div className="flex flex-col items-center justify-center py-24 gap-3">
+              <Loader2 className="w-8 h-8 animate-spin text-primary" />
+              <p className="text-muted-foreground text-sm">Loading listings…</p>
+            </div>
+          ) : listings.length === 0 ? (
+            <div className="flex flex-col items-center justify-center py-24 gap-4">
+              <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center">
+                <Package className="w-8 h-8 text-muted-foreground" />
+              </div>
+              <p className="font-display text-lg font-semibold">No listings found</p>
+              <p className="text-muted-foreground text-sm">
+                {searchQuery ? "Try a different search term." : "Be the first to list an item!"}
+              </p>
+              <motion.button
+                whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+                onClick={handleSellClick}
+                className="bg-primary text-primary-foreground px-6 py-2.5 rounded-full text-sm font-medium flex items-center gap-2 mt-2"
+              >
+                <Plus className="w-4 h-4" /> Sell Something
+              </motion.button>
+            </div>
+          ) : (
+            <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {listings.map((item, i) => {
+                const isWishlisted = wishlistIds.has(item.id);
+                const isOwn = user?.id === item.user_id;
+                return (
+                  <motion.div
+                    key={item.id} custom={i}
+                    initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
+                    className="group bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/30 hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500"
+                  >
+                    <div className="relative overflow-hidden h-48 bg-muted">
+                      {item.image_url ? (
+                        <motion.img
+                          src={item.image_url} alt={item.title}
+                          className="w-full h-full object-cover"
+                          whileHover={{ scale: 1.08 }} transition={{ duration: 0.6 }} loading="lazy"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center">
+                          <Package className="w-12 h-12 text-muted-foreground/30" />
+                        </div>
+                      )}
+                      <div className="absolute top-3 left-3 bg-card/90 backdrop-blur-sm text-xs px-3 py-1 rounded-full border border-border">
+                        {item.condition}
+                      </div>
+                      <motion.button
+                        whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }}
+                        onClick={() => toggleWishlist(item.id)}
+                        className="absolute top-3 right-3 bg-card/90 backdrop-blur-sm p-2 rounded-full border border-border"
+                      >
+                        <Heart className={`w-4 h-4 transition-colors ${isWishlisted ? "fill-red-500 text-red-500" : "text-muted-foreground"}`} />
+                      </motion.button>
+                      {isOwn && (
+                        <div className="absolute bottom-3 left-3 bg-primary/90 text-primary-foreground text-xs px-2 py-0.5 rounded-full">
+                          Your listing
+                        </div>
+                      )}
+                    </div>
+                    <div className="p-5 text-left">
+                      <div className="flex items-start justify-between gap-2 mb-1">
+                        <h3 className="font-display font-semibold leading-tight">{item.title}</h3>
+                        <span className="text-xs text-muted-foreground bg-muted px-2 py-0.5 rounded-full whitespace-nowrap">{item.category}</span>
+                      </div>
+                      <p className="text-primary font-bold text-lg mb-2">{formatPrice(item.price)}</p>
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs text-muted-foreground">
+                          by {item.profiles?.display_name ?? "Unknown"}
+                        </span>
+                        <motion.button
+                          whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+                          onClick={() => handleBuyNow(item)}
+                          disabled={isOwn}
+                          className="bg-primary text-primary-foreground text-xs px-4 py-1.5 rounded-full font-medium disabled:opacity-40 disabled:cursor-not-allowed"
+                        >
+                          {isOwn ? "Your item" : "Buy Now"}
+                        </motion.button>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          )}
         </section>
 
         {/* Features */}
@@ -116,7 +303,9 @@ const Marketplace = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {features.map((f, i) => (
                 <motion.div key={f.title} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="bg-card border border-border rounded-2xl p-6 text-center hover:border-primary/30 transition-all">
-                  <div className="bg-primary/10 w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4"><f.icon className="w-6 h-6 text-primary" /></div>
+                  <div className="bg-primary/10 w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4">
+                    <f.icon className="w-6 h-6 text-primary" />
+                  </div>
                   <h4 className="font-display font-semibold mb-2">{f.title}</h4>
                   <p className="text-muted-foreground text-sm">{f.desc}</p>
                 </motion.div>
@@ -125,6 +314,14 @@ const Marketplace = () => {
           </div>
         </section>
       </main>
+
+      {/* Modals */}
+      <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
+      <SellItemModal
+        open={sellOpen}
+        onClose={() => setSellOpen(false)}
+        onSuccess={fetchListings}
+      />
     </div>
   );
 };
