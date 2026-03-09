@@ -467,6 +467,15 @@ const Marketplace = () => {
         onClose={() => setSellOpen(false)}
         onSuccess={fetchListings}
       />
+      {chatConversationId && (
+        <ChatModal
+          open={chatOpen}
+          onClose={() => { setChatOpen(false); setChatConversationId(null); }}
+          conversationId={chatConversationId}
+          otherUserName={chatSellerName}
+          listingTitle={chatListingTitle}
+        />
+      )}
     </div>
   );
 };
