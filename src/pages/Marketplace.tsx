@@ -220,13 +220,13 @@ const Marketplace = () => {
 
       <main className="pt-24 pb-20">
         {/* Hero */}
-        <section className="px-6 md:px-16 lg:px-24 py-20 text-center">
+        <section className="px-4 sm:px-6 md:px-16 lg:px-24 py-10 sm:py-20 text-center">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <span className="text-primary font-display text-sm font-medium tracking-widest uppercase mb-3 block">Buy & Sell Locally</span>
-            <h2 className="font-display text-4xl md:text-6xl font-bold mb-6">
+            <span className="text-primary font-display text-xs sm:text-sm font-medium tracking-widest uppercase mb-2 sm:mb-3 block">Buy & Sell Locally</span>
+            <h2 className="font-display text-3xl sm:text-4xl md:text-6xl font-bold mb-4 sm:mb-6">
               Your Neighborhood<br /><span className="text-gradient">Marketplace</span>
             </h2>
-            <p className="text-muted-foreground max-w-xl mx-auto text-lg mb-8">
+            <p className="text-muted-foreground max-w-xl mx-auto text-sm sm:text-lg mb-6 sm:mb-8 px-2">
               List anything you want to sell, discover amazing deals from people nearby, and trade securely — all in one place.
             </p>
           </motion.div>
