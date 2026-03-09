@@ -33,7 +33,7 @@ const HeroSection = () => {
   const lastName = "Clay";
 
   return (
-    <section ref={sectionRef} className="relative min-h-screen flex flex-col justify-center px-6 md:px-16 lg:px-24 overflow-hidden">
+    <section ref={sectionRef} className="relative min-h-[80vh] flex flex-col justify-center px-6 md:px-16 lg:px-24 overflow-hidden">
       {/* Animated gradient orbs */}
       <motion.div
         animate={{
