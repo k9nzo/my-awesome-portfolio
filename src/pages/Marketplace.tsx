@@ -185,18 +185,21 @@ const Marketplace = () => {
 
       {/* Nav */}
       <nav className="fixed top-0 w-full z-50 backdrop-blur-xl bg-background/80 border-b border-border/50">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
-            <ArrowLeft className="w-4 h-4" /> Back
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors">
+            <ArrowLeft className="w-4 h-4" />
+            <span className="hidden sm:inline text-sm">Back</span>
           </Link>
-          <h1 className="font-display font-bold text-lg">TradeHub</h1>
-          <div className="flex items-center gap-3">
+          <h1 className="font-display font-bold text-base sm:text-lg">TradeHub</h1>
+          <div className="flex items-center gap-1.5 sm:gap-3">
             <motion.button
               whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
               onClick={handleSellClick}
-              className="bg-primary text-primary-foreground px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2"
+              className="bg-primary text-primary-foreground px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-1 sm:gap-2"
             >
-              <Plus className="w-4 h-4" /> Sell Item
+              <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <span className="hidden xs:inline">Sell</span>
+              <span className="hidden sm:inline"> Item</span>
             </motion.button>
             {user ? (
               <ProfileMenu />
@@ -204,25 +207,26 @@ const Marketplace = () => {
               <motion.button
                 whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
                 onClick={() => setAuthOpen(true)}
-                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm text-muted-foreground hover:text-foreground transition-colors"
               >
-                <LogIn className="w-4 h-4" /> Sign In
+                <LogIn className="w-4 h-4" />
+                <span className="hidden sm:inline">Sign In</span>
               </motion.button>
             )}
-            <ShoppingCart className="w-5 h-5 text-muted-foreground" />
+            <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground" />
           </div>
         </div>
       </nav>
 
       <main className="pt-24 pb-20">
         {/* Hero */}
-        <section className="px-6 md:px-16 lg:px-24 py-20 text-center">
+        <section className="px-4 sm:px-6 md:px-16 lg:px-24 py-10 sm:py-20 text-center">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <span className="text-primary font-display text-sm font-medium tracking-widest uppercase mb-3 block">Buy & Sell Locally</span>
-            <h2 className="font-display text-4xl md:text-6xl font-bold mb-6">
+            <span className="text-primary font-display text-xs sm:text-sm font-medium tracking-widest uppercase mb-2 sm:mb-3 block">Buy & Sell Locally</span>
+            <h2 className="font-display text-3xl sm:text-4xl md:text-6xl font-bold mb-4 sm:mb-6">
               Your Neighborhood<br /><span className="text-gradient">Marketplace</span>
             </h2>
-            <p className="text-muted-foreground max-w-xl mx-auto text-lg mb-8">
+            <p className="text-muted-foreground max-w-xl mx-auto text-sm sm:text-lg mb-6 sm:mb-8 px-2">
               List anything you want to sell, discover amazing deals from people nearby, and trade securely — all in one place.
             </p>
           </motion.div>
@@ -240,12 +244,12 @@ const Marketplace = () => {
           </motion.div>
 
           {/* Categories */}
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="flex flex-wrap justify-center gap-3 mb-16">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 sm:mb-16 px-1">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-5 py-2 rounded-full text-sm font-medium transition-all ${activeCategory === cat ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20" : "bg-card border border-border text-muted-foreground hover:border-primary/30"}`}
+                className={`px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${activeCategory === cat ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20" : "bg-card border border-border text-muted-foreground hover:border-primary/30"}`}
               >
                 {cat}
               </button>
@@ -336,12 +340,12 @@ const Marketplace = () => {
         </section>
 
         {/* Features */}
-        <section className="px-6 md:px-16 lg:px-24 py-20">
+        <section className="px-4 sm:px-6 md:px-16 lg:px-24 py-12 sm:py-20">
           <div className="max-w-5xl mx-auto">
-            <motion.h3 initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="font-display text-2xl md:text-4xl font-bold text-center mb-14">
+            <motion.h3 initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="font-display text-xl sm:text-2xl md:text-4xl font-bold text-center mb-8 sm:mb-14">
               Why <span className="text-gradient">TradeHub</span>?
             </motion.h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
               {features.map((f, i) => (
                 <motion.div key={f.title} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="bg-card border border-border rounded-2xl p-6 text-center hover:border-primary/30 transition-all">
                   <div className="bg-primary/10 w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4">
@@ -376,11 +380,11 @@ const Marketplace = () => {
               className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none"
             >
               <div
-                className="pointer-events-auto bg-card border border-border rounded-3xl overflow-hidden w-full max-w-2xl shadow-2xl shadow-black/50 max-h-[90vh] overflow-y-auto"
+                className="pointer-events-auto bg-card border border-border rounded-2xl sm:rounded-3xl overflow-hidden w-full max-w-2xl shadow-2xl shadow-black/50 max-h-[90vh] overflow-y-auto mx-2 sm:mx-4"
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Image */}
-                <div className="relative h-72 md:h-96 bg-muted flex-shrink-0">
+                <div className="relative h-48 sm:h-72 md:h-96 bg-muted flex-shrink-0">
                   {selectedListing.image_url ? (
                     <img
                       src={selectedListing.image_url}
@@ -412,14 +416,14 @@ const Marketplace = () => {
                 </div>
 
                 {/* Content */}
-                <div className="p-6 md:p-8">
+                <div className="p-4 sm:p-6 md:p-8">
                   {/* Title & Price + Chat button row */}
-                  <div className="flex items-center gap-3 mb-5">
-                    <div className="flex-1">
-                      <h2 className="font-display text-2xl md:text-3xl font-bold leading-tight">
+                  <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-5">
+                    <div className="flex-1 min-w-0">
+                      <h2 className="font-display text-xl sm:text-2xl md:text-3xl font-bold leading-tight truncate">
                         {selectedListing.title}
                       </h2>
-                      <p className="text-primary font-bold text-2xl mt-1">
+                      <p className="text-primary font-bold text-lg sm:text-2xl mt-1">
                         {formatPrice(selectedListing.price)}
                       </p>
                     </div>
