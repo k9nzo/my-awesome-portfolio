@@ -317,11 +317,12 @@ const Marketplace = () => {
                         </span>
                         <motion.button
                           whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
-                          onClick={() => handleBuyNow(item)}
+                          onClick={() => handleChatWithSeller(item)}
                           disabled={isOwn}
-                          className="bg-primary text-primary-foreground text-xs px-4 py-1.5 rounded-full font-medium disabled:opacity-40 disabled:cursor-not-allowed"
+                          className="bg-primary text-primary-foreground text-xs px-4 py-1.5 rounded-full font-medium flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
                         >
-                          {isOwn ? "Your item" : "Buy Now"}
+                          <MessageSquare className="w-3 h-3" />
+                          {isOwn ? "Your item" : "Chat with Seller"}
                         </motion.button>
                       </div>
                     </div>
