@@ -5,11 +5,11 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
-import { AuthProvider } from "./hooks/useAuth";
+import { MotionConfig } from "framer-motion";
 
 // Lazy-load sub-pages to reduce initial bundle size
 const DroneDelivery = lazy(() => import("./pages/DroneDelivery"));
-const Marketplace = lazy(() => import("./pages/Marketplace"));
+const Marketplace = lazy(() => import("./pages/AuthenticatedMarketplace"));
 const BusTracker = lazy(() => import("./pages/BusTracker"));
 const SchoolPortal = lazy(() => import("./pages/SchoolPortal"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -31,7 +31,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <AuthProvider>
+        <MotionConfig reducedMotion="user">
           <Suspense fallback={<PageLoader />}>
             <Routes>
               <Route path="/" element={<Index />} />
@@ -42,7 +42,7 @@ const App = () => (
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
-        </AuthProvider>
+        </MotionConfig>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

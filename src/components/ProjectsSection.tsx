@@ -73,6 +73,9 @@ const ProjectCard = ({ project, i }: { project: typeof projects[0]; i: number })
           whileHover={{ scale: 1.08 }}
           transition={{ duration: 0.6 }}
           loading="lazy"
+          decoding="async"
+          width={600}
+          height={400}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         <div className="absolute inset-0 flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-all duration-500">
@@ -125,7 +128,6 @@ const ProjectCard = ({ project, i }: { project: typeof projects[0]; i: number })
 const ProjectsSection = () => {
   return (
     <section id="projects" className="py-28 px-6 md:px-16 lg:px-24 relative scroll-mt-16">
-      <div className="absolute top-0 right-0 w-80 h-80 bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-20 left-10 w-40 h-40 border border-border/30 rounded-full pointer-events-none" />
 
       <div className="max-w-5xl relative z-10">

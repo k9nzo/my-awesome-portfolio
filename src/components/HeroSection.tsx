@@ -34,48 +34,6 @@ const HeroSection = () => {
 
   return (
     <section ref={sectionRef} className="relative min-h-[80vh] flex flex-col justify-center px-6 md:px-16 lg:px-24 overflow-hidden">
-      {/* Animated gradient orbs */}
-      <motion.div
-        animate={{
-          scale: [1, 1.2, 1],
-          x: [0, 30, 0],
-          y: [0, -20, 0],
-        }}
-        transition={{ repeat: Infinity, duration: 8, ease: "easeInOut" }}
-        className="absolute top-20 right-10 w-72 h-72 bg-primary/8 rounded-full blur-[100px]"
-      />
-      <motion.div
-        animate={{
-          scale: [1, 1.15, 1],
-          x: [0, -20, 0],
-          y: [0, 30, 0],
-        }}
-        transition={{ repeat: Infinity, duration: 10, ease: "easeInOut" }}
-        className="absolute bottom-32 left-[-80px] w-96 h-96 bg-primary/[0.06] rounded-full blur-[120px]"
-      />
-
-      {/* Floating particles */}
-      {[...Array(6)].map((_, i) => (
-        <motion.div
-          key={i}
-          className="absolute w-1 h-1 bg-primary/30 rounded-full"
-          style={{
-            top: `${20 + i * 12}%`,
-            left: `${10 + i * 15}%`,
-          }}
-          animate={{
-            y: [0, -30, 0],
-            opacity: [0.2, 0.6, 0.2],
-          }}
-          transition={{
-            repeat: Infinity,
-            duration: 3 + i * 0.5,
-            delay: i * 0.3,
-            ease: "easeInOut",
-          }}
-        />
-      ))}
-
       <motion.div style={{ y: y1, opacity }} className="max-w-5xl relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20, scale: 0.9 }}
