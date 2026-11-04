@@ -2,39 +2,10 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ExternalLink, Github, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useRef } from "react";
+import { PortfolioProject, visibleProjects } from "@/lib/portfolio-data";
+import { usePortfolioProjects } from "@/hooks/usePortfolio";
 
-const projects = [
-  {
-    title: "TradeHub Marketplace",
-    description: "A peer-to-peer platform where anyone can list items for sale and buyers can purchase directly — like a local online flea market.",
-    tags: ["React", "Node.js", "Stripe", "Real-time Chat"],
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
-    link: "/marketplace",
-  },
-  {
-    title: "Kigali Bus Tracker",
-    description: "Track public transport buses in real-time on a live map so you always know when your bus will arrive at your stop.",
-    tags: ["React", "Maps API", "WebSockets", "GPS"],
-    image: "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=600&h=400&fit=crop",
-    link: "/bus-tracker",
-  },
-  {
-    title: "EduConnect Portal",
-    description: "A school management system where parents access their child's marks, discipline records, and messages from school — all in one place.",
-    tags: ["React", "TypeScript", "Dashboard", "Auth"],
-    image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&h=400&fit=crop",
-    link: "/school-portal",
-  },
-  {
-    title: "Kigali Drone Delivery",
-    description: "Order everyday items and get them delivered by drone anywhere across Kigali in minutes.",
-    tags: ["Next.js", "React", "Tailwind", "Maps API"],
-    image: "https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=600&h=400&fit=crop",
-    link: "/drone-delivery",
-  },
-];
-
-const ProjectCard = ({ project, i }: { project: typeof projects[0]; i: number }) => {
+const ProjectCard = ({ project, i }: { project: PortfolioProject; i: number }) => {
   const ref = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -126,6 +97,8 @@ const ProjectCard = ({ project, i }: { project: typeof projects[0]; i: number })
 };
 
 const ProjectsSection = () => {
+  const { data = [] } = usePortfolioProjects();
+  const projects = visibleProjects(data);
   return (
     <section id="projects" className="py-28 px-6 md:px-16 lg:px-24 relative scroll-mt-16">
       <div className="absolute bottom-20 left-10 w-40 h-40 border border-border/30 rounded-full pointer-events-none" />
