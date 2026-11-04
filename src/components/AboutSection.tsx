@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { User, Code, Palette, Layers } from "lucide-react";
+import { usePortfolioPhoto } from "@/hooks/usePortfolio";
 
 const highlights = [
   { icon: Palette, label: "Web Design", desc: "UI/UX, Figma, Responsive Design" },
@@ -29,6 +30,7 @@ const itemVariants = {
 };
 
 const AboutSection = () => {
+  const { data: photo } = usePortfolioPhoto();
   return (
     <section id="about" className="py-28 px-6 md:px-16 lg:px-24 relative scroll-mt-16">
       {/* Decorative */}
@@ -47,6 +49,7 @@ const AboutSection = () => {
           </h2>
         </motion.div>
 
+        {photo && <img src={photo} alt="Kalisa Ngabo Clay" width={400} height={400} loading="lazy" decoding="async" className="w-48 h-48 md:w-64 md:h-64 object-cover rounded-lg mb-8" />}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import DarkModeToggle from "@/components/DarkModeToggle";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 
 const links = [
   { label: "About", href: "#about" },
@@ -60,6 +62,7 @@ const Navbar = () => {
             </motion.a>
           ))}
           <DarkModeToggle />
+          <Button asChild variant="outline" size="sm"><Link to="/admin">Sign in</Link></Button>
         </div>
         <motion.button
           whileTap={{ scale: 0.9 }}
@@ -109,6 +112,7 @@ const Navbar = () => {
               ))}
               <div className="pt-2 px-3">
                 <DarkModeToggle />
+                <Button asChild variant="outline" size="sm" className="ml-3"><Link to="/admin" onClick={() => setOpen(false)}>Sign in</Link></Button>
               </div>
             </div>
           </motion.div>
