@@ -1,8 +1,9 @@
 # Portfolio owner controls
 
-- [ ] Resume the paused Lovable Cloud backend — waiting for the owner's authorization.
-- [ ] Set up the owner's account and protected project/profile permissions.
-- [ ] Add a private sign-in and management page for adding, editing, removing, and deactivating projects.
-- [ ] Add website photo upload and display.
-- [ ] Add private anonymous visitor statistics, without claiming to identify unnamed visitors.
-- [ ] Verify owner sign-in, project changes, photo upload, sign-out, and access restrictions against the live backend.
+- [x] Resume the paused Lovable Cloud backend.
+- [x] Protect the existing confirmed owner's account with exclusive project/profile management permissions.
+- [x] Add a private sign-in and management page for adding, editing, removing, and deactivating projects.
+- [x] Add website photo upload and display using individually shared photos from private storage.
+- [x] Add private anonymous visitor statistics, without claiming to identify unnamed visitors.
+- [x] Verify project creation, editing, removal, deactivation, photo upload/display, visitor activity, sign-out, mobile fit, and anonymous access restrictions with the owner session.
+- [ ] Complete password sign-in — the supplied password does not match the existing account; the owner must use Forgot password to choose a new private password. Email recovery completion remains unverified.
