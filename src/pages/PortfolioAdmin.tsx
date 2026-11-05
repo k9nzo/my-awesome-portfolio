@@ -99,7 +99,10 @@ export default function PortfolioAdmin() {
     const path = `${crypto.randomUUID()}.${extension}`;
     const { error } = await supabase.storage.from("portfolio-photos").upload(path, file, { contentType: file.type });
     if (error) throw error;
-    return supabase.storage.from("portfolio-photos").getPublicUrl(path).data.publicUrl;
+    // Share only this individual photo; the bucket remains private.
+    const { data, error: linkError } = await supabase.storage.from("portfolio-photos").createSignedUrl(path, 315360000);
+    if (linkError) throw linkError;
+    return data.signedUrl;
   };
 
   const uploadPhoto = async (event: React.ChangeEvent<HTMLInputElement>, target: "website" | "project") => {
