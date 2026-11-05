@@ -164,6 +164,78 @@ export type Database = {
           },
         ]
       }
+      portfolio_projects: {
+        Row: {
+          active: boolean
+          description: string
+          id: string
+          image: string
+          link: string
+          position: number
+          tags: string[]
+          title: string
+        }
+        Insert: {
+          active?: boolean
+          description?: string
+          id?: string
+          image?: string
+          link?: string
+          position?: number
+          tags?: string[]
+          title: string
+        }
+        Update: {
+          active?: boolean
+          description?: string
+          id?: string
+          image?: string
+          link?: string
+          position?: number
+          tags?: string[]
+          title?: string
+        }
+        Relationships: []
+      }
+      portfolio_settings: {
+        Row: {
+          id: string
+          photo_url: string | null
+        }
+        Insert: {
+          id?: string
+          photo_url?: string | null
+        }
+        Update: {
+          id?: string
+          photo_url?: string | null
+        }
+        Relationships: []
+      }
+      portfolio_visits: {
+        Row: {
+          device: string
+          id: string
+          page: string
+          source: string
+          visited_at: string
+        }
+        Insert: {
+          device: string
+          id?: string
+          page: string
+          source?: string
+          visited_at?: string
+        }
+        Update: {
+          device?: string
+          id?: string
+          page?: string
+          source?: string
+          visited_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -188,6 +260,24 @@ export type Database = {
           display_name?: string | null
           id?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: string
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: string
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -225,7 +315,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      is_portfolio_owner: { Args: never; Returns: boolean }
+      record_portfolio_visit: {
+        Args: { device_kind: string; page_path: string; source_host: string }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never
