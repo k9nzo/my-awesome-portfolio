@@ -14,6 +14,7 @@ const BusTracker = lazy(() => import("./pages/BusTracker"));
 const SchoolPortal = lazy(() => import("./pages/SchoolPortal"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const PortfolioAdmin = lazy(() => import("./pages/PortfolioAdmin"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 
 const queryClient = new QueryClient();
 
@@ -38,6 +39,7 @@ const App = () => (
               <Route path="/" element={<Index />} />
               <Route path="/index" element={<Index />} />
               <Route path="/admin" element={<PortfolioAdmin />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/drone-delivery" element={<DroneDelivery />} />
               <Route path="/marketplace" element={<Marketplace />} />
               <Route path="/bus-tracker" element={<BusTracker />} />

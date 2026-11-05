@@ -92,6 +92,15 @@ export default function PortfolioAdmin() {
     setBusy(false);
   };
 
+  const resetPassword = async () => {
+    if (!email.trim()) { setError("Enter your email address first."); return; }
+    setBusy(true); setError(""); setNotice("");
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/reset-password` });
+    if (error) setError(error.message);
+    else setNotice("If this email has an account, a password-reset link will arrive shortly. Check your spam folder too.");
+    setBusy(false);
+  };
+
   const upload = async (file: File) => {
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) throw new Error("Choose a JPG, PNG, or WebP photo.");
     if (file.size > 5 * 1024 * 1024) throw new Error("Choose a photo smaller than 5 MB.");
@@ -164,6 +173,7 @@ export default function PortfolioAdmin() {
           <div className="space-y-2"><Label htmlFor="owner-email">Email address</Label><Input id="owner-email" type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} required /></div>
           <div className="space-y-2"><Label htmlFor="owner-password">Password</Label><Input id="owner-password" type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required /></div>
           <Button className="w-full" disabled={busy}>{busy ? <Loader2 className="animate-spin" /> : <ShieldCheck />} Sign in</Button>
+          <Button type="button" variant="link" className="w-full" disabled={busy} onClick={() => void resetPassword()}>Forgot password?</Button>
         </form>
       </div> : !authorized ? <div className="max-w-md mx-auto py-16"><ShieldCheck className="text-muted-foreground mb-5" /><h1 className="text-2xl font-bold mb-3">Owner access required</h1><p className="text-muted-foreground">This account does not have permission to manage the portfolio.</p></div> : <>
         <p className="text-primary text-sm mb-2">K9 / YOUR WORKSPACE</p>
