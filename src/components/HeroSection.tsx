@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import { useRef } from "react";
+import content from "@/lib/portfolio-content.json";
 
 const easeOut = [0.22, 1, 0.36, 1] as const;
 
@@ -45,7 +46,7 @@ const HeroSection = () => {
           Available for projects
         </motion.div>
 
-        <div className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.95] mb-6" style={{ perspective: "1000px" }}>
+        <h1 aria-label={content.name} className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.95] mb-6" style={{ perspective: "1000px" }}>
           <div className="overflow-hidden flex flex-wrap gap-x-[0.3em]">
             {[firstName, middleName].map((word, wi) => (
               <span key={wi} className="inline-flex">
@@ -81,7 +82,7 @@ const HeroSection = () => {
               </motion.span>
             ))}
           </div>
-        </div>
+        </h1>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -89,7 +90,7 @@ const HeroSection = () => {
           transition={{ duration: 0.6, delay: 0.8 }}
           className="text-muted-foreground text-lg md:text-xl max-w-xl leading-relaxed font-body"
         >
-          A university student & web designer building modern, responsive websites with React, Next.js, and cutting-edge frontend technologies.
+          {content.hero}
         </motion.p>
 
         <motion.div

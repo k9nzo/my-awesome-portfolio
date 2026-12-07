@@ -1,0 +1,17 @@
+{
+  "name": "Kalisa Ngabo Clay",
+  "url": "https://bright-spot-box.lovable.app",
+  "jobTitle": "AI Website Developer & AI Prompt Engineer",
+  "title": "Kalisa Ngabo Clay — AI Website Builder & Full-Stack Developer in Kigali, Rwanda",
+  "description": "Kalisa Ngabo Clay is an AI website builder and full-stack developer in Kigali, Rwanda, offering AI prompting, React and Next.js web development worldwide remotely.",
+  "hero": "AI Website Builder & Full-Stack Developer in Kigali, Rwanda. I build modern websites and web apps with AI-assisted workflows, React, Next.js, and TypeScript — available worldwide remotely.",
+  "bio": "I'm Kalisa Ngabo Clay, a university student, Kigali Web Developer, and AI Prompt Engineer based in Rwanda, working with clients worldwide remotely. I combine AI-assisted web development with React, Next.js, TypeScript, Tailwind CSS, and Figma to create clean, modern, user-focused websites and full-stack web apps.",
+  "services": [
+    { "label": "AI Website Builder", "desc": "AI-assisted web development with Lovable & Claude AI, from website ideas to full-stack web apps." },
+    { "label": "AI Prompt Engineer", "desc": "Clear, purposeful AI prompts and iterative workflows for website generation and UI/UX design." },
+    { "label": "Vibe Coding Specialist", "desc": "AI-assisted development paired with hands-on React, Next.js, and TypeScript refinement." }
+  ],
+  "skills": ["React", "Next.js", "TypeScript", "Tailwind CSS", "Figma", "Framer Motion", "Git", "Responsive Design", "AI Prompt Engineering", "AI Website Generation", "AI-Assisted Web Development", "Full-Stack Web Development", "UI/UX Design", "Lovable", "Claude AI"],
+  "knowsAbout": ["AI Prompt Engineering", "AI Website Generation", "Lovable", "Claude AI", "Full-Stack Web Development", "UI/UX Design", "React", "Next.js", "TypeScript", "Supabase"],
+  "github": "https://github.com/k9nzo"
+}

@@ -1,16 +1,15 @@
 import { motion } from "framer-motion";
 import { User, Code, Palette, Layers } from "lucide-react";
 import { usePortfolioPhoto } from "@/hooks/usePortfolio";
+import content from "@/lib/portfolio-content.json";
 
 const highlights = [
-  { icon: Palette, label: "Web Design", desc: "UI/UX, Figma, Responsive Design" },
-  { icon: Code, label: "Frontend Dev", desc: "React, Next.js, TypeScript, Tailwind" },
-  { icon: User, label: "Student", desc: "University student & lifelong learner" },
+  { icon: Palette, ...content.services[0] },
+  { icon: Code, ...content.services[1] },
+  { icon: User, ...content.services[2] },
 ];
 
-const skills = [
-  "React", "Next.js", "TypeScript", "Tailwind CSS", "Figma", "Framer Motion", "Git", "Responsive Design"
-];
+const skills = content.skills;
 
 const containerVariants = {
   hidden: {},
@@ -57,7 +56,7 @@ const AboutSection = () => {
           transition={{ delay: 0.15, duration: 0.6 }}
           className="text-muted-foreground text-lg max-w-2xl leading-relaxed mb-14 font-body"
         >
-          I'm a university student passionate about web design and development. I work with React, Next.js, TypeScript, Tailwind CSS, and Figma to create clean, modern, and user-focused websites that stand out.
+          {content.bio}
         </motion.p>
 
         <motion.div

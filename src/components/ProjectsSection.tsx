@@ -51,7 +51,7 @@ const ProjectCard = ({ project, i }: { project: PortfolioProject; i: number }) =
         <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         <div className="absolute inset-0 flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-all duration-500">
           {project.link ? (
-            <Link to={project.link}>
+            <Link to={project.link} aria-label={`View ${project.title}`}>
               <motion.div
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}

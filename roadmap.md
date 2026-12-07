@@ -1,5 +1,14 @@
 # Portfolio owner controls
 
+## Portfolio identity and discovery
+
+- [x] Update visible identity, AI services, bio, and skills without changing the layout.
+- [x] Generate matching metadata, structured information, static-reader content, crawler permissions, and active-project sitemap.
+- [x] Keep future code/content edits synchronized automatically and document publication refreshes.
+- [x] Verify desktop/mobile and no-JavaScript content and run the built-in discovery review.
+- [ ] Resolve profile privacy alert — awaiting the owner’s sharing choice.
+- [ ] Resolve stored photo privacy alert — awaiting the owner’s sharing choice.
+
 ## Dependency security
 
 - [x] Apply production dependency scanner fixes, including the fixed react-router-dom release, and verify resolved versions.

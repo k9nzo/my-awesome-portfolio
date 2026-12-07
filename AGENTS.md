@@ -5,5 +5,7 @@
 - Keep portfolio management authentication in the lazy admin route; public portfolio data uses unauthenticated REST reads so account services stay out of the homepage bundle.
 - Store portfolio content separately from marketplace listings and enforce owner-only mutations with a protected role table and database function; never derive privileges from client storage or user-editable metadata.
 - Record anonymous portfolio page views without persistent identifiers or personal information, and restrict activity reads to the portfolio owner.
-- Keep the static portfolio noscript fallback in index.html aligned with publicly rendered content; account controls and database changes do not automatically update this snapshot.
+- Keep public identity and services in portfolio-content.json, shared by React and the discovery generator, so visible copy and crawler content stay aligned.
+- Run sync:discovery after portfolio copy, contact, project, or route changes; builds run it automatically using public active-project reads, with a checked-in snapshot when unavailable. Owner database edits update React immediately but require republishing to refresh static crawler files.
+- Keep the generated metadata, JSON-LD, noscript content, robots.txt and sitemap.xml aligned with public content; never include private admin or password-reset routes in the sitemap.
 - Use bun.lock as the sole dependency lockfile so installs and security scans resolve the same versions without stale npm or binary Bun locks.
