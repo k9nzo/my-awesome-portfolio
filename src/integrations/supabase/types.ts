@@ -23,6 +23,7 @@ export type Database = {
           seller_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           buyer_id: string
           created_at?: string
@@ -63,6 +64,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           condition?: string
@@ -100,6 +102,7 @@ export type Database = {
           is_read: boolean
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           conversation_id: string
@@ -136,6 +139,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           conversation_id?: string | null
@@ -175,6 +179,7 @@ export type Database = {
           tags: string[]
           title: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           description?: string
@@ -202,6 +207,7 @@ export type Database = {
           id: string
           photo_url: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           photo_url?: string | null
@@ -220,6 +226,7 @@ export type Database = {
           source: string
           visited_at: string
         }
+        ComputedFields: never
         Insert: {
           device: string
           id?: string
@@ -245,6 +252,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -269,6 +277,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: string
@@ -288,6 +297,7 @@ export type Database = {
           listing_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -315,7 +325,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      is_portfolio_owner: { Args: never; Returns: boolean }
+      is_portfolio_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
       record_portfolio_visit: {
         Args: { device_kind: string; page_path: string; source_host: string }
         Returns: undefined
