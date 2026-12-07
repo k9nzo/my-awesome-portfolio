@@ -6,3 +6,4 @@
 - Store portfolio content separately from marketplace listings and enforce owner-only mutations with a protected role table and database function; never derive privileges from client storage or user-editable metadata.
 - Record anonymous portfolio page views without persistent identifiers or personal information, and restrict activity reads to the portfolio owner.
 - Keep the static portfolio noscript fallback in index.html aligned with publicly rendered content; account controls and database changes do not automatically update this snapshot.
+- Use bun.lock as the sole dependency lockfile so installs and security scans resolve the same versions without stale npm or binary Bun locks.

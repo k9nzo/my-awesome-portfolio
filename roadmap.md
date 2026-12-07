@@ -1,5 +1,12 @@
 # Portfolio owner controls
 
+## Dependency security
+
+- [x] Apply production dependency scanner fixes, including the fixed react-router-dom release, and verify resolved versions.
+- [x] Apply available development-tool fixes without overriding dependency ranges.
+- [ ] Fix remaining development-only esbuild advisory — drizzle-kit's latest release still requires an obsolete loader pinned to vulnerable esbuild; no compatible upstream fix is available.
+- [ ] Fix remaining development-only postcss-selector-parser advisory — @tailwindcss/typography's latest release still pins version 6.0.10; no compatible upstream fix is available.
+
 ## Static-reader access
 
 - [x] Add descriptive portfolio metadata and a semantic no-JavaScript version of the current public content without changing React views.
