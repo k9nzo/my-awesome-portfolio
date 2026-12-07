@@ -1,5 +1,12 @@
 # Portfolio owner controls
 
+## Static-reader access
+
+- [x] Add descriptive portfolio metadata and a semantic no-JavaScript version of the current public content without changing React views.
+- [x] Check normal rendering, disabled-JavaScript reading, and fallback links.
+
+## Owner controls
+
 - [x] Resume the paused Lovable Cloud backend.
 - [x] Protect the existing confirmed owner's account with exclusive project/profile management permissions.
 - [x] Add a private sign-in and management page for adding, editing, removing, and deactivating projects.
