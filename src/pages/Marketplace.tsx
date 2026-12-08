@@ -127,10 +127,7 @@ const Marketplace = () => {
     const uniqueUserIds = [...new Set(rawListings.map((l) => l.user_id))];
     let profileMap: Record<string, string | null> = {};
     if (uniqueUserIds.length > 0) {
-      const { data: profiles } = await supabase
-        .from("profiles")
-        .select("id, display_name")
-        .in("id", uniqueUserIds);
+      const { data: profiles } = await supabase.rpc("get_marketplace_names", { profile_ids: uniqueUserIds });
       (profiles ?? []).forEach((p) => { profileMap[p.id] = p.display_name; });
     }
 

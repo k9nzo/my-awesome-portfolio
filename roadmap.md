@@ -6,8 +6,8 @@
 - [x] Generate matching metadata, structured information, static-reader content, crawler permissions, and active-project sitemap.
 - [x] Keep future code/content edits synchronized automatically and document publication refreshes.
 - [x] Verify desktop/mobile and no-JavaScript content and run the built-in discovery review.
-- [ ] Resolve profile privacy alert — awaiting the owner’s sharing choice.
-- [ ] Resolve stored photo privacy alert — awaiting the owner’s sharing choice.
+- [ ] Verify approved private profiles with public seller/chat names and clear the profile privacy alert.
+- [ ] Verify approved private photo storage with shared website photos and clear the photo privacy alert.
 
 ## Dependency security
 

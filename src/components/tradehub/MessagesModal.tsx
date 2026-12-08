@@ -64,12 +64,9 @@ const MessagesModal = ({ open, onClose }: MessagesModalProps) => {
         .in("id", listingIds);
       const listingMap = new Map((listings ?? []).map((l) => [l.id, l]));
 
-      // Fetch other user profiles
+      // Fetch only the public names of conversation participants.
       const otherUserIds = [...new Set(convs.map((c) => (c.buyer_id === user.id ? c.seller_id : c.buyer_id)))];
-      const { data: profiles } = await supabase
-        .from("profiles")
-        .select("id, display_name")
-        .in("id", otherUserIds);
+      const { data: profiles } = await supabase.rpc("get_marketplace_names", { profile_ids: otherUserIds });
       const profileMap = new Map((profiles ?? []).map((p) => [p.id, p]));
 
       // Fetch last message for each conversation

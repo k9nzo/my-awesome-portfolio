@@ -325,6 +325,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_marketplace_names: {
+        Args: { profile_ids: string[] }
+        Returns: {
+          display_name: string
+          id: string
+        }[]
+      }
       is_portfolio_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
       record_portfolio_visit: {
         Args: { device_kind: string; page_path: string; source_host: string }
