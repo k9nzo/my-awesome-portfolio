@@ -11,6 +11,8 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import DarkModeToggle from "@/components/DarkModeToggle";
 import { PortfolioProject, safeProjectLink } from "@/lib/portfolio-data";
+import { portfolioPhotoPath, portfolioPhotoUrl } from "@/lib/portfolio-photos";
+import OwnerPortfolioPhoto from "@/components/OwnerPortfolioPhoto";
 
 interface Visit { id: string; visited_at: string; page: string; source: string; device: string }
 const emptyProject = (): PortfolioProject => ({ id: crypto.randomUUID(), title: "", description: "", tags: [], image: "", link: "", active: true, position: 0 });
@@ -106,12 +108,33 @@ export default function PortfolioAdmin() {
     if (file.size > 5 * 1024 * 1024) throw new Error("Choose a photo smaller than 5 MB.");
     const extension = file.type === "image/jpeg" ? "jpg" : file.type === "image/png" ? "png" : "webp";
     const path = `${crypto.randomUUID()}.${extension}`;
-    const { error } = await supabase.storage.from("portfolio-photos").upload(path, file, { contentType: file.type });
+    const { error } = await supabase.storage.from("portfolio-photos").upload(path, file, { contentType: file.type, cacheControl: "0" });
     if (error) throw error;
-    // Share only this individual photo; the bucket remains private.
-    const { data, error: linkError } = await supabase.storage.from("portfolio-photos").createSignedUrl(path, 315360000);
-    if (linkError) throw linkError;
-    return data.signedUrl;
+    return portfolioPhotoUrl(import.meta.env.VITE_SUPABASE_URL, path);
+  };
+
+  const deleteStoredPhoto = async (value: string | null) => {
+    const path = portfolioPhotoPath(value);
+    if (!path) return;
+    const { error } = await supabase.storage.from("portfolio-photos").remove([path]);
+    if (error) throw new Error("The photo is no longer public, but its stored copy could not be removed. Please try again.");
+  };
+
+  const removeWebsitePhoto = async () => {
+    setBusy(true); setError(""); setNotice("");
+    try {
+      const { error } = await supabase.from("portfolio_settings").update({ photo_url: null }).eq("id", "main");
+      if (error) throw error;
+      if (user && photo) {
+        const { error: profileError } = await supabase.from("profiles").update({ avatar_url: null }).eq("id", user.id).eq("avatar_url", photo);
+        if (profileError) throw profileError;
+      }
+      const previous = photo;
+      setPhoto(null);
+      await deleteStoredPhoto(previous);
+      setNotice("Website photo removed.");
+    } catch (error) { setError(messageFor(error)); }
+    finally { setBusy(false); }
   };
 
   const uploadPhoto = async (event: React.ChangeEvent<HTMLInputElement>, target: "website" | "project") => {
@@ -127,7 +150,10 @@ export default function PortfolioAdmin() {
           const { error: profileError } = await supabase.from("profiles").update({ avatar_url: url }).eq("id", user.id);
           if (profileError) throw profileError;
         }
-        setPhoto(url); setNotice("Your website photo has been updated.");
+        const previous = photo;
+        setPhoto(url);
+        if (previous !== url) await deleteStoredPhoto(previous);
+        setNotice("Your website photo has been updated.");
       }
     } catch (error) { setError(messageFor(error)); }
     finally { setBusy(false); event.target.value = ""; }
@@ -137,19 +163,26 @@ export default function PortfolioAdmin() {
     event.preventDefault(); if (!editing) return;
     if (editing.link && !safeProjectLink(editing.link)) { setError("Use a website address starting with https:// or a page path starting with /."); return; }
     setBusy(true); setError(""); setNotice("");
-    const { error } = await supabase.from("portfolio_projects").upsert({ ...editing, title: editing.title.trim(), tags: tags.split(",").map(tag => tag.trim()).filter(Boolean) });
-    if (error) setError(error.message);
-    else { setEditing(null); await load(); setNotice("Project saved."); }
-    setBusy(false);
+    try {
+      const previous = projects.find(project => project.id === editing.id)?.image;
+      const { error } = await supabase.from("portfolio_projects").upsert({ ...editing, title: editing.title.trim(), tags: tags.split(",").map(tag => tag.trim()).filter(Boolean) });
+      if (error) throw error;
+      if (previous && previous !== editing.image) await deleteStoredPhoto(previous);
+      setEditing(null); await load(); setNotice("Project saved.");
+    } catch (error) { setError(messageFor(error)); }
+    finally { setBusy(false); }
   };
 
   const changeProject = async (project: PortfolioProject, remove = false) => {
     if (remove && !window.confirm(`Permanently remove ${project.title}?`)) return;
     setBusy(true); setError(""); setNotice("");
-    const result = remove ? await supabase.from("portfolio_projects").delete().eq("id", project.id) : await supabase.from("portfolio_projects").update({ active: !project.active }).eq("id", project.id);
-    if (result.error) setError(result.error.message);
-    else { await load(); setNotice(remove ? "Project removed." : project.active ? "Project deactivated." : "Project activated."); }
-    setBusy(false);
+    try {
+      const result = remove ? await supabase.from("portfolio_projects").delete().eq("id", project.id) : await supabase.from("portfolio_projects").update({ active: !project.active }).eq("id", project.id);
+      if (result.error) throw result.error;
+      if (remove) await deleteStoredPhoto(project.image);
+      await load(); setNotice(remove ? "Project removed." : project.active ? "Project deactivated." : "Project activated.");
+    } catch (error) { setError(messageFor(error)); }
+    finally { setBusy(false); }
   };
 
   const saveProfile = async (event: React.FormEvent) => {
@@ -188,19 +221,19 @@ export default function PortfolioAdmin() {
               <div className="grid sm:grid-cols-2 gap-4"><div className="space-y-2"><Label htmlFor="project-title">Project name</Label><Input id="project-title" value={editing.title} onChange={e => setEditing({ ...editing, title: e.target.value })} required maxLength={120} /></div><div className="space-y-2"><Label htmlFor="project-link">Website address or page path</Label><Input id="project-link" value={editing.link} onChange={e => setEditing({ ...editing, link: e.target.value })} placeholder="https:// or /page" /></div></div>
               <div className="space-y-2"><Label htmlFor="project-description">Description</Label><Textarea id="project-description" value={editing.description} onChange={e => setEditing({ ...editing, description: e.target.value })} required maxLength={2000} /></div>
               <div className="space-y-2"><Label htmlFor="project-tags">Technologies, separated by commas</Label><Input id="project-tags" value={tags} onChange={e => setTags(e.target.value)} /></div>
-              <div className="flex flex-wrap items-center gap-4">{editing.image && <img src={editing.image} alt="Project preview" className="w-24 h-16 object-cover rounded-md" />}<div className="space-y-2"><Label htmlFor="project-image" className="flex gap-2 items-center"><ImagePlus className="w-4 h-4" /> Project photo</Label><Input id="project-image" type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={e => void uploadPhoto(e, "project")} /></div></div>
+              <div className="flex flex-wrap items-center gap-4">{editing.image && <OwnerPortfolioPhoto src={editing.image} alt="Project preview" className="w-24 h-16 object-cover rounded-md" />}<div className="space-y-2"><Label htmlFor="project-image" className="flex gap-2 items-center"><ImagePlus className="w-4 h-4" /> Project photo</Label><Input id="project-image" type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={e => void uploadPhoto(e, "project")} /></div></div>
               <div className="flex items-center gap-3"><Switch id="project-active" checked={editing.active} onCheckedChange={active => setEditing({ ...editing, active })} /><Label htmlFor="project-active">Visible on portfolio</Label></div>
               <div className="flex gap-3"><Button disabled={busy}><Save /> Save project</Button><Button type="button" variant="outline" onClick={() => setEditing(null)} disabled={busy}>Cancel</Button></div>
             </form>}
             <div className="divide-y divide-border border-y border-border">{projects.map(project => <div key={project.id} className="flex flex-col sm:flex-row sm:items-center gap-4 py-5">
-              {project.image && <img src={project.image} alt="" className="w-24 h-16 object-cover rounded-md shrink-0" loading="lazy" />}
+              {project.image && <OwnerPortfolioPhoto src={project.image} alt="" className="w-24 h-16 object-cover rounded-md shrink-0" />}
               <div className="flex-1 min-w-0"><h3 className="font-semibold break-words">{project.title}</h3><p className="text-sm text-muted-foreground">{project.active ? "Published" : "Inactive"}</p></div>
               <div className="flex gap-2 flex-wrap"><Button size="sm" variant="outline" disabled={busy} onClick={() => { setEditing(project); setTags(project.tags.join(", ")); }}>Edit</Button><Button size="sm" variant="secondary" disabled={busy} onClick={() => void changeProject(project)}>{project.active ? <EyeOff /> : <Eye />}{project.active ? "Deactivate" : "Activate"}</Button><Button size="icon" variant="ghost" title={`Remove ${project.title}`} aria-label={`Remove ${project.title}`} disabled={busy} onClick={() => void changeProject(project, true)}><Trash2 className="text-destructive" /></Button></div>
             </div>)}</div>
             {!projects.length && <p className="py-10 text-muted-foreground">No projects yet.</p>}
           </TabsContent>
           <TabsContent value="photo"><h2 className="text-xl font-semibold mb-6">Website photo & profile</h2><div className="grid md:grid-cols-2 gap-10">
-            <div>{photo ? <img src={photo} alt="Your website portrait" className="w-full max-w-sm aspect-square object-cover rounded-lg mb-5" /> : <div className="w-full max-w-sm aspect-square flex items-center justify-center bg-secondary border border-border rounded-lg mb-5"><ImagePlus className="w-12 h-12 text-muted-foreground" /></div>}<Label htmlFor="website-photo">Upload website photo · JPG, PNG, WebP · up to 5 MB</Label><Input id="website-photo" className="mt-3" type="file" accept="image/jpeg,image/png,image/webp" onChange={e => void uploadPhoto(e, "website")} disabled={busy} />{photo && <Button className="mt-4" variant="outline" disabled={busy} onClick={async () => { setBusy(true); const { error } = await supabase.from("portfolio_settings").update({ photo_url: null }).eq("id", "main"); if (error) setError(error.message); else { setPhoto(null); setNotice("Website photo removed."); } setBusy(false); }}><Trash2 /> Remove website photo</Button>}</div>
+            <div>{photo ? <OwnerPortfolioPhoto src={photo} alt="Your website portrait" className="w-full max-w-sm aspect-square object-cover rounded-lg mb-5" /> : <div className="w-full max-w-sm aspect-square flex items-center justify-center bg-secondary border border-border rounded-lg mb-5"><ImagePlus className="w-12 h-12 text-muted-foreground" /></div>}<Label htmlFor="website-photo">Upload website photo · JPG, PNG, WebP · up to 5 MB</Label><Input id="website-photo" className="mt-3" type="file" accept="image/jpeg,image/png,image/webp" onChange={e => void uploadPhoto(e, "website")} disabled={busy} />{photo && <Button className="mt-4" variant="outline" disabled={busy} onClick={() => void removeWebsitePhoto()}><Trash2 /> Remove website photo</Button>}</div>
             <form onSubmit={saveProfile} className="space-y-4"><div className="space-y-2"><Label htmlFor="display-name">Display name</Label><Input id="display-name" required value={displayName} onChange={e => setDisplayName(e.target.value)} maxLength={120} /></div><Button disabled={busy}><Save /> Save profile</Button></form>
           </div></TabsContent>
           <TabsContent value="visitors"><div className="flex items-center justify-between gap-4 mb-6"><h2 className="text-xl font-semibold">Visitor activity</h2><Button variant="outline" onClick={() => void load()} disabled={busy}>Refresh</Button></div>

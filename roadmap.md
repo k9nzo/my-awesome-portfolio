@@ -1,5 +1,11 @@
 # Portfolio owner controls
 
+## Selected security fixes
+
+- [x] Revoke public access to hidden and removed portfolio photos while retaining owner previews; rotate old orphan files into private, unshared copies.
+- [x] Enable leaked-password protection and restrict listing reads and image storage to their intended audiences.
+- [x] Verify the six selected fixes with live access tests and owner upload/hide/reactivate/remove flows, and update only their finding statuses.
+
 ## Portfolio identity and discovery
 
 - [x] Update visible identity, AI services, bio, and skills without changing the layout.

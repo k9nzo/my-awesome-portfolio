@@ -10,4 +10,4 @@
 - Keep the generated metadata, JSON-LD, noscript content, robots.txt and sitemap.xml aligned with public content; never include private admin or password-reset routes in the sitemap.
 - Use bun.lock as the sole dependency lockfile so installs and security scans resolve the same versions without stale npm or binary Bun locks.
 - Read other marketplace users' display names only through get_marketplace_names; full profile reads stay owner-scoped so seller labels never require public profile access.
-- Keep portfolio-photo browsing bound to the portfolio owner's identity; public pages display only individually signed photo URLs so private storage stays private.
+- Keep portfolio-photo browsing bound to the portfolio owner's identity; public photos pass through a no-store endpoint that checks current publication on every request, so hiding or removing a photo revokes access without exposing signed storage links. Owner previews use authenticated downloads.

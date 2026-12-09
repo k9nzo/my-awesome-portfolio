@@ -15,6 +15,13 @@
       "when": 1796719597761,
       "tag": "0001_private_profiles_and_portfolio_photos",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796785012933,
+      "tag": "0002_scope_selected_listing_access_rules",
+      "breakpoints": true
     }
   ]
 }

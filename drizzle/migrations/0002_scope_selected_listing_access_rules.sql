@@ -1,0 +1,3 @@
+ALTER POLICY "Listings are viewable by everyone" ON public.listings USING (status = 'active' OR user_id = (SELECT auth.uid()));
+ALTER POLICY "Listing images are publicly accessible" ON storage.objects TO authenticated USING (bucket_id = 'listing-images' AND owner_id = (SELECT auth.uid()::text));
+ALTER POLICY "Authenticated users can upload listing images" ON storage.objects TO authenticated WITH CHECK (bucket_id = 'listing-images' AND owner_id = (SELECT auth.uid()::text) AND (storage.foldername(name))[1] = (SELECT auth.uid()::text));
